@@ -632,7 +632,7 @@ q0(){
         <div class="btns" style="flex-direction:column"><button class="btn btn-main" onclick="document.getElementById('code2').hidden=false">保存した続きから回答を続ける</button>
         <div id="code2" hidden><p class="muted" style="margin:4px 0 0">最初に答えはじめた方のメールに、再開用のURLとパスコードが届いています。その方に確かめるか、市P事務局へお問い合わせください。</p></div>
         <button class="btn btn-sub" onclick="forceSchool()">新しく答えはじめる<br><small style="font-weight:400">あとから提出された回答を、正式な回答にします</small></button></div></div>`:""}
-      <p class="muted" style="margin-top:10px">一覧にない場合：<button class="linkbtn" onclick="document.getElementById('oth').hidden=false">学校名を入力する</button></p>
+      <p style="margin-top:14px"><b>一覧に学校がない場合も大丈夫です。</b><br><span class="muted">学校名を入力して、そのまま開始できます。</span><br><button class="btn btn-sub" style="margin-top:8px" onclick="document.getElementById('oth').hidden=false">学校名を入力して開始する</button></p>
       <div id="oth" hidden><input type="text" id="othIn" placeholder="学校名" aria-label="学校名を入力"><button class="btn btn-sub" style="margin-top:8px" onclick="otherSchool()">この学校名で次へ</button></div>`;
     canNext=!!a.q0_3;
   }else if(step===2){
@@ -1012,7 +1012,7 @@ function searchAll(q){
   const hits=SCHOOL_DATA.filter(([w,k,n])=>nameHit(n,q));
   box.innerHTML = hits.length
     ? hits.slice(0,30).map(([w,k,n,ad])=>opt(n,false,`pickFromSearch('${n}')`,false,`<small>${esc(w)}・${esc(ad.replace(w,""))}</small>`)).join("") + (hits.length>30?`<p class="muted">ほか${hits.length-30}校。もう少し詳しく入れてください</p>`:"")
-    : `<p class="muted">見つかりません。区から選ぶか、区を選んだあとの「学校名を入力する」をお使いください</p>`;
+    : `<p class="muted">見つかりませんでした。一覧になくても、区を選んだあとの「学校名を入力して開始する」から学校名を入力して開始できます</p>`;
 }
 function pickFromSearch(n){
   const a=A(), w=WARD_OF[n], old=a.q0_1;
