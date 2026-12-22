@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>川崎市PTA白書2026年度版 回答ページ</title>
+<style>
+  :root{
+    --green:#2b8a5e; --green-d:#1f6a48; --green-l:#e6f4ec;
+    --sun:#ffc845; --sun-l:#fff6d9;
+    --ink:#23302a; --sub:#5d6b64; --line:#d9e2dc; --bg:#f4f7f2; --card:#fff;
+    --warn:#c2571a; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+  .proto-bar{background:#2f3a35;color:#fff;font-size:12px;text-align:center;padding:4px 8px}
+  .proto-bar button{background:none;border:1px solid #fff8;color:#fff;border-radius:6px;font-size:11px;margin-left:8px;padding:1px 6px;cursor:pointer}
+  .app{max-width:480px;margin:0 auto;min-height:calc(100vh - 26px);background:var(--bg);position:relative;padding-bottom:96px}
+  header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 20px 8px}
+  .crumbs{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
+  .crumbs b{color:var(--green-d)}
+  .bar{height:8px;background:#dfe8e2;border-radius:99px;margin-top:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#5cc48f);border-radius:99px;transition:width .4s}
+  main{padding:8px 20px}
+  h1{font-size:24px;line-height:1.4;margin:8px 0 12px}
+  h2{font-size:20px;line-height:1.5;margin:4px 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--sub);font-size:14px}
+  .hero{background:linear-gradient(160deg,#dff3e7 0%,#fff6d9 100%);border-radius:24px;padding:24px 20px 20px;margin:12px 0 16px;position:relative;overflow:hidden}
+  .hero .tag{display:inline-block;background:#fff;border-radius:99px;font-size:12px;padding:2px 10px;color:var(--green-d);font-weight:700}
+  .hero h1{margin-top:10px}
+  .hero svg{position:absolute;right:-10px;bottom:-6px;opacity:.9}
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+  .points div{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;color:var(--sub)}
+  .points b{display:block;font-size:18px;color:var(--ink)}
+  .card{background:var(--card);border-radius:var(--radius);padding:18px;margin:0 0 14px;box-shadow:0 1px 0 #0000000d}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+  .btn-main{background:var(--green);color:#fff}
+  .btn-main:active{background:var(--green-d)}
+  .btn-main:disabled{background:#a9c4b6;cursor:default}
+  .btn-sub{background:#fff;color:var(--green-d);border:2px solid var(--green)}
+  .btn-ghost{background:none;color:var(--sub);font-weight:400;font-size:15px;padding:10px}
+  .linkbtn{background:none;border:0;color:var(--green-d);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+  input[type=text],input[type=number],input[type=search],input[type=email],textarea{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff}
+  input:focus,textarea:focus,.opt:focus-visible,.btn:focus-visible{outline:3px solid #ffc84599;outline-offset:2px;border-color:var(--green)}
+  .code{letter-spacing:.15em;text-transform:uppercase;text-align:center;font-weight:700}
+  .q-help{font-size:13px;margin:-2px 0 12px}
+  .q-help summary{color:var(--green-d);cursor:pointer;list-style:none}
+  .q-help summary::before{content:"？ ";font-weight:700}
+  .q-help div{background:var(--green-l);border-radius:10px;padding:8px 12px;margin-top:6px;color:var(--ink)}
+  .hint{font-size:13px;color:var(--sub);margin:-4px 0 10px}
+  .opts{display:grid;gap:10px}
+  .opts.cols2{grid-template-columns:1fr 1fr}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .1s}
+  .opt:active{transform:scale(.985)}
+  .opt .mark{flex:none;width:22px;height:22px;border:2px solid #b8c6be;border-radius:50%;display:grid;place-items:center}
+  .opt.multi .mark{border-radius:6px}
+  .opt.on{border-color:var(--green);background:var(--green-l)}
+  .opt.on .mark{background:var(--green);border-color:var(--green)}
+  .opt.on .mark::after{content:"";width:8px;height:8px;background:#fff;border-radius:50%}
+  .opt.multi.on .mark::after{width:10px;height:6px;border:3px solid #fff;border-top:0;border-right:0;background:none;border-radius:0;transform:rotate(-45deg) translate(1px,-1px)}
+  .opt.dim{opacity:.45}
+  .opt small{display:block;color:var(--sub);font-size:12px}
+  .other-input{margin-top:8px}
+  .numrow{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+  .numrow input{flex:1;max-width:220px}
+  .qno{font-size:12px;color:var(--sub);margin:0 0 2px;font-weight:700;letter-spacing:.05em}
+  .draft{display:inline-block;background:#ffe2cc;color:#8a3d0a;border-radius:999px;padding:1px 8px;font-size:11px;margin-left:4px}
+  .merit{background:var(--green-l);border-left:4px solid var(--green);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:14px;line-height:1.6}
+  .merit b{display:block;color:var(--green-d);font-size:12px;margin-bottom:2px}
+  .qlink{margin:-4px 0 12px;font-size:14px}
+  .qlink a{color:var(--green-d)}
+  .rowcard{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:#fff}
+  .rowcard h3{font-size:16px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+  .rowcard h3 .no{background:var(--sun);border-radius:99px;font-size:12px;padding:0 8px}
+  .rowcard .opt{padding:10px 12px;font-size:15px}
+  .rowcard.done{border-color:var(--green)}
+  .footer{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(180deg,#f4f7f200,var(--bg) 30%);padding:18px 20px calc(14px + env(safe-area-inset-bottom))}
+  .footer .in{max-width:440px;margin:0 auto;display:flex;gap:10px}
+  .footer .btn-back{flex:0 0 88px}
+  .confirm-box{background:var(--sun-l);border:2px solid var(--sun);border-radius:14px;padding:14px;margin-top:14px;font-size:15px}
+  .confirm-box .btns{display:flex;gap:8px;margin-top:10px}
+  .confirm-box .btns .btn{padding:11px;font-size:15px}
+  .school-list{max-height:320px;overflow:auto;display:grid;gap:8px;margin-top:10px}
+  .kindhd{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--green-d)}
+  .school-list{max-height:none}
+  .pill{display:inline-block;font-size:12px;border-radius:99px;padding:1px 10px;background:var(--green-l);color:var(--green-d);font-weight:700}
+  .pill.warn{background:#fdecdf;color:var(--warn)}
+  dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:6px 10px;margin:0;font-size:15px}
+  dl.kv dt{color:var(--sub)}
+  dl.kv dd{margin:0;font-weight:700}
+  /* map */
+  .map{position:relative;margin:8px 0 12px}
+  .stop{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 10px;border:2px solid transparent;cursor:pointer;width:100%;font:inherit;text-align:left;color:var(--ink)}
+  .stop .badge{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:#eef2ef;color:var(--sub);position:relative}
+  .stop.done .badge{background:var(--green);color:#fff}
+  .stop.now{border-color:var(--sun);box-shadow:0 0 0 4px #ffc84533}
+  .stop.now .badge{background:var(--sun);color:var(--ink)}
+  .stop .t{flex:1}
+  .stop .t b{display:block;font-size:16px}
+  .stop .t span{font-size:12px;color:var(--sub)}
+  .stop .st{font-size:12px;color:var(--sub);white-space:nowrap}
+  .stop.done .st{color:var(--green-d);font-weight:700}
+  .road{position:absolute;left:36px;top:30px;bottom:30px;width:4px;background:repeating-linear-gradient(180deg,#cfdcd4 0 8px,transparent 8px 14px);z-index:0}
+  .stop{position:relative;z-index:1}
+  /* stamp */
+  .stamp-wrap{text-align:center;padding:24px 0 8px}
+  .stamp{width:150px;height:150px;margin:0 auto;border-radius:50%;border:6px double var(--warn);color:var(--warn);display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1.3;transform:rotate(-12deg);background:#fff}
+  .stamp small{display:block;font-size:12px;font-weight:700;opacity:.8}
+  .rally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+  .rally .s{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;line-height:1.25;border:3px double;background:#fff;padding:6px}
+  .rally .s.off{border:2px dashed #cdd8d1;color:#b7c4bc;font-weight:400}
+  .quiz{background:#fff;border-radius:16px;padding:16px;margin:16px 0;border:2px solid var(--sun)}
+  .quiz .lbl{font-size:12px;font-weight:800;color:#9a6b00;letter-spacing:.05em}
+  .quiz .opts{grid-template-columns:1fr 1fr;margin-top:10px}
+  .quiz .opt{padding:10px 12px;font-size:15px}
+  .perk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+  .perk:first-of-type{border-top:0}
+  .perk i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-style:normal;font-weight:800}
+  .res{display:grid;grid-template-columns:1fr;gap:4px;margin:8px 0 14px}
+  .res .r{display:grid;grid-template-columns:9em 1fr 3em;gap:8px;align-items:center;font-size:13px}
+  .res .r .track{height:12px;background:#e5ece7;border-radius:99px;overflow:hidden}
+  .res .r .track i{display:block;height:100%;background:var(--green)}
+  .res .r.me{font-weight:800}
+  .res .r.me .track i{background:var(--sun)}
+  .stamp.anim{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes stamp{0%{transform:scale(2.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(var(--r,-12deg));opacity:1}}
+  @media (prefers-reduced-motion:reduce){.stamp.anim{animation:none}.bar>i{transition:none}}
+  .fact{background:#fff;border-left:6px solid var(--sun);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .fact .lbl{font-size:12px;color:var(--sub);font-weight:700}
+  .gauges{display:grid;gap:6px;margin-top:8px}
+  .g{display:grid;grid-template-columns:5.5em 1fr 3.2em;align-items:center;gap:8px;font-size:13px}
+  .g .track{height:10px;background:#e5ece7;border-radius:99px;overflow:hidden}
+  .g .track i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .g.me{font-weight:700}
+  .g.me .track i{background:var(--sun)}
+  /* complete */
+  .badge-big{width:200px;margin:8px auto 4px;display:block}
+  .ptacard{background:#fff;border-radius:18px;padding:18px;border:2px solid var(--green);position:relative;margin:16px 0}
+  .ptacard .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+  .ptacard .hd b{font-size:17px}
+  .ptacard ul{margin:0;padding-left:1.2em;font-size:14px}
+  .sample{font-size:11px;color:var(--warn);font-weight:700}
+  .note-proto{font-size:12px;color:var(--warn);background:#fdecdf;border-radius:8px;padding:6px 10px;margin:8px 0}
+  .sync{font-size:12px;text-align:center;margin:6px 0 0;min-height:1.4em}
+  .busy{position:fixed;inset:0;background:#fff9;display:flex;align-items:center;justify-content:center;z-index:50;font-weight:700}
+  @media print{ body *{visibility:hidden} .ptacard,.ptacard *{visibility:visible} .ptacard{position:absolute;left:0;top:0;width:100%} }
+  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#23302a;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:20;max-width:90vw}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="proto-bar" id="testbar" hidden>テスト中の画面です — 回答はまだ保存・送信されません<button type="button" onclick="resetAll()">最初から</button></div>
+<div class="app" id="app" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   本番の設定（ここだけ直せば動きが変わります）
+   ============================================================ */
+const CONFIG = {
+  // Apps Script のウェブアプリのURL（.../exec）。空のあいだは「テスト中」で、保存・送信しません
+  API: "https://script.google.com/macros/s/AKfycbzZ9a-tXV3yLQrtHIMVjevDjrkuIdM4HQC_xJwWmoB5BwO9aCMXV4U94jRBXxLvyYMIXg/exec",
+  // 締切（日本時間）。Apps Script 側の DEADLINE と同じにしてください
+  DEADLINE: "2027-01-18T23:59:59+09:00",
+  DEADLINE_TEXT: "2027年1月18日（月）",
+  // 白書の公開時期（決まったら入れる。空なら「決まりしだいお知らせします」）
+  PUBLISH_TEXT: "",
+};
+const TEST_MODE = !CONFIG.API;
+const isClosed = () => Date.now() > new Date(CONFIG.DEADLINE).getTime();
+
+/* ============================================================
+   データ
+   ============================================================ */
+const WARDS = ["川崎区","幸区","中原区","高津区","宮前区","多摩区","麻生区"];
+const MIKANYU = "区PTA協議会に未加入";
+const AFFILS = WARDS.map(w=>w+"PTA協議会").concat([MIKANYU]);
+
+// 川崎市立学校施設一覧（川崎市、2025年10月の資料）から作成：[所在区, 種別, 学校名, 所在地]
+// 高等学校は除く。小学校114・中学校51・小・中学校1（はるひ野）・特別支援校4、計170
+const SCHOOL_DATA = [
+["川崎区", "小学校", "殿町小学校", "川崎区殿町1-17-19"],
+["川崎区", "小学校", "四谷小学校", "川崎区四谷下町4-1"],
+["川崎区", "小学校", "東門前小学校", "川崎区東門前3-4-6"],
+["川崎区", "小学校", "大師小学校", "川崎区東門前2-6-1"],
+["川崎区", "小学校", "川中島小学校", "川崎区川中島2-4-19"],
+["川崎区", "小学校", "藤崎小学校", "川崎区藤崎3-2-1"],
+["川崎区", "小学校", "さくら小学校", "川崎区桜本1-9-15"],
+["川崎区", "小学校", "大島小学校", "川崎区浜町1-5-1"],
+["川崎区", "小学校", "渡田小学校", "川崎区田島町14-1"],
+["川崎区", "小学校", "東小田小学校", "川崎区小田5-11-20"],
+["川崎区", "小学校", "小田小学校", "川崎区小田4-12-24"],
+["川崎区", "小学校", "浅田小学校", "川崎区浅田2-11-21"],
+["川崎区", "小学校", "東大島小学校", "川崎区大島5-25-1"],
+["川崎区", "小学校", "向小学校", "川崎区大島4-17-1"],
+["川崎区", "小学校", "田島小学校", "川崎区渡田1-20-1"],
+["川崎区", "小学校", "新町小学校", "川崎区渡田新町3-15-1"],
+["川崎区", "小学校", "旭町小学校", "川崎区旭町2-2-1"],
+["川崎区", "小学校", "宮前小学校", "川崎区宮前町8-13"],
+["川崎区", "小学校", "川崎小学校", "川崎区日進町20-1"],
+["川崎区", "小学校", "京町小学校", "川崎区京町1-1-4"],
+["幸区", "小学校", "幸町小学校", "幸区中幸町2-17"],
+["幸区", "小学校", "南河原小学校", "幸区都町18"],
+["幸区", "小学校", "御幸小学校", "幸区遠藤町1"],
+["幸区", "小学校", "西御幸小学校", "幸区小向西町4-30"],
+["幸区", "小学校", "戸手小学校", "幸区戸手本町1-165"],
+["幸区", "小学校", "古川小学校", "幸区古川町70"],
+["幸区", "小学校", "東小倉小学校", "幸区東小倉1-1"],
+["幸区", "小学校", "下平間小学校", "幸区下平間175"],
+["幸区", "小学校", "古市場小学校", "幸区古市場1-1"],
+["幸区", "小学校", "日吉小学校", "幸区北加瀬1-37-1"],
+["幸区", "小学校", "小倉小学校", "幸区小倉2-20-1"],
+["幸区", "小学校", "南加瀬小学校", "幸区南加瀬4-24-1"],
+["幸区", "小学校", "夢見ヶ崎小学校", "幸区南加瀬2-13-1"],
+["幸区", "小学校", "新小倉小学校", "幸区新小倉2-15"],
+["中原区", "小学校", "下河原小学校", "中原区上平間585"],
+["中原区", "小学校", "平間小学校", "中原区上平間1480"],
+["中原区", "小学校", "玉川小学校", "中原区北谷町32"],
+["中原区", "小学校", "下沼部小学校", "中原区下沼部1955"],
+["中原区", "小学校", "苅宿小学校", "中原区苅宿25-1"],
+["中原区", "小学校", "木月小学校", "中原区木月4-53-1"],
+["中原区", "小学校", "東住吉小学校", "中原区木月住吉町1-11"],
+["中原区", "小学校", "住吉小学校", "中原区木月祇園町17-1"],
+["中原区", "小学校", "井田小学校", "中原区井田中ノ町29-1"],
+["中原区", "小学校", "今井小学校", "中原区今井西町3-18"],
+["中原区", "小学校", "上丸子小学校", "中原区上丸子八幡町815"],
+["中原区", "小学校", "西丸子小学校", "中原区小杉陣屋町2-19-1"],
+["中原区", "小学校", "中原小学校", "中原区小杉御殿町1-950"],
+["中原区", "小学校", "宮内小学校", "中原区宮内2-4-1"],
+["中原区", "小学校", "大戸小学校", "中原区下小田中1-4-1"],
+["中原区", "小学校", "下小田中小学校", "中原区下小田中3-35-1"],
+["中原区", "小学校", "新城小学校", "中原区新城1-15-1"],
+["中原区", "小学校", "大谷戸小学校", "中原区上小田中1-27-1"],
+["中原区", "小学校", "小杉小学校", "中原区小杉町2-295-1"],
+["高津区", "小学校", "子母口小学校", "高津区子母口730"],
+["高津区", "小学校", "橘小学校", "高津区千年1024"],
+["高津区", "小学校", "末長小学校", "高津区末長3-8-1"],
+["高津区", "小学校", "新作小学校", "高津区新作1-9-1"],
+["高津区", "小学校", "東高津小学校", "高津区北見方2-5-1"],
+["高津区", "小学校", "坂戸小学校", "高津区坂戸1-18-1"],
+["高津区", "小学校", "久本小学校", "高津区久本3-11-3"],
+["高津区", "小学校", "下作延小学校", "高津区下作延5-19-1"],
+["高津区", "小学校", "高津小学校", "高津区溝口4-19-1"],
+["高津区", "小学校", "梶ヶ谷小学校", "高津区梶ヶ谷4-12"],
+["高津区", "小学校", "西梶ヶ谷小学校", "高津区梶ヶ谷2-14-1"],
+["高津区", "小学校", "久末小学校", "高津区久末647"],
+["高津区", "小学校", "上作延小学校", "高津区上作延5-8-1"],
+["高津区", "小学校", "南原小学校", "高津区上作延3-9-1"],
+["高津区", "小学校", "久地小学校", "高津区久地4-2-1"],
+["宮前区", "小学校", "野川小学校", "宮前区西野川2-19-1"],
+["宮前区", "小学校", "西野川小学校", "宮前区野川台3-10-1"],
+["宮前区", "小学校", "南野川小学校", "宮前区南野川2-12-1"],
+["宮前区", "小学校", "宮崎小学校", "宮前区馬絹1-30-9"],
+["宮前区", "小学校", "鷺沼小学校", "宮前区鷺沼2-1"],
+["宮前区", "小学校", "土橋小学校", "宮前区土橋3-1-11"],
+["宮前区", "小学校", "有馬小学校", "宮前区東有馬5-12-1"],
+["宮前区", "小学校", "西有馬小学校", "宮前区有馬7-6-1"],
+["宮前区", "小学校", "富士見台小学校", "宮前区宮前平2-18-3"],
+["宮前区", "小学校", "宮前平小学校", "宮前区宮前平3-14-1"],
+["宮前区", "小学校", "宮崎台小学校", "宮前区宮崎3-18"],
+["宮前区", "小学校", "向丘小学校", "宮前区平1-6-1"],
+["宮前区", "小学校", "平小学校", "宮前区平6-5-1"],
+["宮前区", "小学校", "白幡台小学校", "宮前区南平台13-1"],
+["宮前区", "小学校", "菅生小学校", "宮前区菅生1-5-1"],
+["宮前区", "小学校", "稗原小学校", "宮前区水沢3-7-1"],
+["宮前区", "小学校", "犬蔵小学校", "宮前区犬蔵1-3-1"],
+["多摩区", "小学校", "稲田小学校", "多摩区宿河原3-18-1"],
+["多摩区", "小学校", "長尾小学校", "多摩区長尾7-28-1"],
+["多摩区", "小学校", "宿河原小学校", "多摩区宿河原2-1-1"],
+["多摩区", "小学校", "登戸小学校", "多摩区登戸1329"],
+["多摩区", "小学校", "中野島小学校", "多摩区中野島3-12-1"],
+["多摩区", "小学校", "下布田小学校", "多摩区布田23-1"],
+["多摩区", "小学校", "東菅小学校", "多摩区菅馬場2-19-1"],
+["多摩区", "小学校", "南菅小学校", "多摩区菅馬場3-25-1"],
+["多摩区", "小学校", "西菅小学校", "多摩区菅北浦4-2-1"],
+["多摩区", "小学校", "菅小学校", "多摩区菅2-6-1"],
+["多摩区", "小学校", "東生田小学校", "多摩区枡形4-9-1"],
+["多摩区", "小学校", "三田小学校", "多摩区三田3-6-4"],
+["多摩区", "小学校", "生田小学校", "多摩区生田7-22-1"],
+["多摩区", "小学校", "南生田小学校", "多摩区南生田3-1-1"],
+["麻生区", "小学校", "長沢小学校", "麻生区東百合丘2-24-7"],
+["麻生区", "小学校", "西生田小学校", "麻生区細山2-2-1"],
+["麻生区", "小学校", "千代ヶ丘小学校", "麻生区千代ヶ丘8-9-1"],
+["麻生区", "小学校", "金程小学校", "麻生区金程2-10-1"],
+["麻生区", "小学校", "百合丘小学校", "麻生区百合丘2-1-2"],
+["麻生区", "小学校", "南百合丘小学校", "麻生区王禅寺西1-26-1"],
+["麻生区", "小学校", "麻生小学校", "麻生区上麻生3-24-1"],
+["麻生区", "小学校", "東柿生小学校", "麻生区王禅寺東6-3-1"],
+["麻生区", "小学校", "王禅寺中央小学校", "麻生区王禅寺東4-14-1"],
+["麻生区", "小学校", "真福寺小学校", "麻生区白山5-3-1"],
+["麻生区", "小学校", "虹ヶ丘小学校", "麻生区虹ヶ丘1-21-2"],
+["麻生区", "小学校", "柿生小学校", "麻生区片平3-3-1"],
+["麻生区", "小学校", "岡上小学校", "麻生区岡上675-1"],
+["麻生区", "小学校", "片平小学校", "麻生区片平5-28-1"],
+["麻生区", "小学校", "栗木台小学校", "麻生区栗木台5-15-1"],
+["麻生区", "小・中学校", "はるひ野小・中学校", "麻生区はるひ野4-8-1"],
+["川崎区", "中学校", "大師中学校", "川崎区大師河原2-1-1"],
+["川崎区", "中学校", "南大師中学校", "川崎区四谷上町24-1"],
+["川崎区", "中学校", "川中島中学校", "川崎区藤崎2-19-1"],
+["川崎区", "中学校", "桜本中学校", "川崎区池上新町1-2-4"],
+["川崎区", "中学校", "臨港中学校", "川崎区浜町2-11-22"],
+["川崎区", "中学校", "田島中学校", "川崎区小田2-21-7"],
+["川崎区", "中学校", "京町中学校", "川崎区京町3-19-11"],
+["川崎区", "中学校", "渡田中学校", "川崎区渡田向町11-1"],
+["川崎区", "中学校", "富士見中学校", "川崎区富士見2-1-2"],
+["川崎区", "中学校", "川崎中学校", "川崎区下並木50"],
+["川崎区", "中学校", "川崎高等学校附属中学校", "川崎区中島3-3-1"],
+["幸区", "中学校", "南河原中学校", "幸区中幸町4-31"],
+["幸区", "中学校", "御幸中学校", "幸区戸手4-2-1"],
+["幸区", "中学校", "塚越中学校", "幸区新塚越1-60"],
+["幸区", "中学校", "日吉中学校", "幸区北加瀬2-3-1"],
+["幸区", "中学校", "南加瀬中学校", "幸区南加瀬3-10-1"],
+["中原区", "中学校", "平間中学校", "中原区上平間1368"],
+["中原区", "中学校", "玉川中学校", "中原区中丸子562"],
+["中原区", "中学校", "住吉中学校", "中原区木月住吉27-1"],
+["中原区", "中学校", "井田中学校", "中原区井田杉山町11-1"],
+["中原区", "中学校", "今井中学校", "中原区今井仲町7-1"],
+["中原区", "中学校", "中原中学校", "中原区小杉陣屋町1-24-1"],
+["中原区", "中学校", "宮内中学校", "中原区宮内4-13-1"],
+["中原区", "中学校", "西中原中学校", "中原区下小田中2-17-1"],
+["高津区", "中学校", "東橘中学校", "高津区子母口730"],
+["高津区", "中学校", "橘中学校", "高津区千年1300"],
+["高津区", "中学校", "高津中学校", "高津区久本3-11-2"],
+["高津区", "中学校", "東高津中学校", "高津区末長4-1-1"],
+["高津区", "中学校", "西高津中学校", "高津区久地1-10-1"],
+["宮前区", "中学校", "宮崎中学校", "宮前区宮崎107"],
+["宮前区", "中学校", "野川中学校", "宮前区西野川2-2-1"],
+["宮前区", "中学校", "有馬中学校", "宮前区有馬7-7-1"],
+["宮前区", "中学校", "宮前平中学校", "宮前区宮前平2-7"],
+["宮前区", "中学校", "向丘中学校", "宮前区神木本町5-11-1"],
+["宮前区", "中学校", "平中学校", "宮前区平3-15-1"],
+["宮前区", "中学校", "菅生中学校", "宮前区菅生2-10-1"],
+["宮前区", "中学校", "犬蔵中学校", "宮前区犬蔵1-10-1"],
+["多摩区", "中学校", "稲田中学校", "多摩区宿河原4-1-1"],
+["多摩区", "中学校", "枡形中学校", "多摩区枡形1-22-1"],
+["多摩区", "中学校", "中野島中学校", "多摩区中野島1-16-1"],
+["多摩区", "中学校", "南菅中学校", "多摩区菅馬場4-1-1"],
+["多摩区", "中学校", "菅中学校", "多摩区菅城下28-1"],
+["多摩区", "中学校", "生田中学校", "多摩区三田2-5420-2"],
+["多摩区", "中学校", "南生田中学校", "多摩区南生田3-4-1"],
+["麻生区", "中学校", "西生田中学校", "麻生区高石3-25-1"],
+["麻生区", "中学校", "金程中学校", "麻生区金程3-16-1"],
+["麻生区", "中学校", "長沢中学校", "麻生区東百合丘4-12-1"],
+["麻生区", "中学校", "麻生中学校", "麻生区上麻生4-39-1"],
+["麻生区", "中学校", "柿生中学校", "麻生区上麻生6-40-1"],
+["麻生区", "中学校", "王禅寺中央中学校", "麻生区王禅寺東4-14-2"],
+["麻生区", "中学校", "白鳥中学校", "麻生区白鳥1-5-1"],
+["川崎区", "特別支援校", "田島支援学校", "川崎区田島町20-5"],
+["川崎区", "特別支援校", "田島支援学校桜校", "川崎区池上新町1-1-3"],
+["中原区", "特別支援校", "聾学校", "中原区上小田中3-10-5"],
+["高津区", "特別支援校", "中央支援学校", "高津区久本3-7-1"]
+];
+const SCHOOLS = {}, KIND = {}, ADDR = {}, WARD_OF = {};
+WARDS.forEach(w=>SCHOOLS[w]=[]);
+SCHOOL_DATA.forEach(([w,k,n,ad])=>{ SCHOOLS[w].push(n); KIND[n]=k; ADDR[n]=ad; WARD_OF[n]=w; });
+
+/* 設問（設問一覧v5のスプレッドシートと同じ内容。直すときは tools/export_questions.js で設問一覧のExcelも作り直す） */
+const CHAPTERS = [
+  {id:"c0", title:"基本情報", sub:"学校のこと・回答してくださる方", min:3, questions:[]},   // 0章は専用画面
+  {id:"c1", title:"加入と入会", sub:"説明のしかた・意思確認・加入率・記念品", min:3, questions:[
+    {id:"q1_1", merit:"締切後の「くらべるカード」で、うちの説明のしかたが川崎市・全国のなかでどのあたりかがわかります。他校の工夫は事例集でも紹介します。", no:"1-1", type:"multi", text:"PTAへの入会・退会が自由であることを、保護者にどう説明していますか", hint:"あてはまるものすべて",
+     help:"全国の調査（全P連）と比べるために聞いています。",
+     options:["書面（フォームを含む）で説明している","動画を作って配信している","新年度に説明会を開いている","入学前の学校説明会で説明している","入学式で説明している","そのほかの場で、口頭で説明している",{l:"説明していない",ex:1},{l:"わからない",ex:1}]},
+    {id:"q1_2", merit:"うちの入会確認のしかたが、川崎市内・全国でどのくらい一般的かがわかります。規約や入会届を見直すときの材料になります。", no:"1-2", type:"single", text:"入会の意思の確認はどうしていますか", hint:"いちばん近いものを1つ",
+     help:"全国の調査（全P連）と比べるために聞いています。",
+     options:["毎年、書面（フォームを含む）で確認している","入学時・転入時だけ、書面（フォームを含む）で確認している","意思確認はなく、会費の納入で入会とみなしている","いったん全員が入会し、入会しない人には退会届を出してもらっている","意思確認はしていない（全員が入会）","わからない"]},
+    {id:"q1_3", no:"1-3", type:"single", text:"確認に使っている届", hint:"いちばん近いものを1つ",
+     showIf:a=>[0,1].includes(a.q1_2), cond:"1-2で「書面で確認」の学校だけ",
+     options:["加入届（加入したい人だけ提出）","意思確認届（加入する・しないにかかわらず全員が提出）","意思確認届（加入する人は必須、加入しない人は任意）","非加入届（加入しない人だけ提出）"]},
+    {id:"q1_4", no:"1-4", type:"single", text:"年度の途中で退会する手続き（退会届など）を決めていますか", hint:"いちばん近いものを1つ",
+     options:["決めていて、保護者に案内している","決めているが、案内はしていない","決めていない","わからない"]},
+    {id:"q1_5", merit:"区ごと・学校の種別ごとの加入率の分布がわかり、うちのPTAの位置がつかめます（学校名は出しません）。", no:"1-5", type:"single", text:"今年度のPTA加入率（おおよそ）を教えてください", hint:"「加入世帯数 ÷ 在籍世帯数」で計算してください（教職員は除く）。小数点以下は四捨五入",
+     options:["100%","90〜100%未満","80〜90%未満","70〜80%未満","60〜70%未満","50〜60%未満","40〜50%未満","40%未満","対象外（休会中・会費なしなど）","わからない","答えたくない"]},
+    {id:"q1_6", no:"1-6", type:"single", text:"PTAが配る記念品（卒業式のコサージュ、運動会の記念品など）を、PTAに加入していない家庭の子どもにはどうしていますか", hint:"いちばん近いものを1つ",
+     options:["保護者が会員かどうかに関係なく、全員に配っている","会員の家庭の子どもにだけ配っている","非会員の家庭からは実費をいただき、全員に配っている","記念品は配っていない","わからない"]},
+  ], fact:{lbl:"2023年の調査では…（例）", txt:"入会の意思を毎年書面で確認している学校は ◯% でした。今年はどう変わったでしょう？"}},
+  {id:"c2", title:"役員・委員の決め方", sub:"決め方・委員会・総会・役員会", min:3, questions:[
+    {id:"q2_1", merit:"他校が役員・委員をどう決めているかが、一覧でわかります。来年度の役員決めのやり方を見直すときの参考に。", no:"2-1", type:"grid_multi", text:"本部役員と委員の決め方", hint:"それぞれ、あてはまるものすべて",
+     help:"名古屋市の調査（2025年）と並べられる選択肢にしています。",
+     rows:["本部役員","委員"],
+     options:["立候補・希望者を募る","推薦委員会・選考委員会による推薦","くじ引き","ポイント制","個別に声をかける（前任者からの声かけを含む）","学年・クラスや地区ごとに割り当てる",{l:"あてはまらない（委員会がないなど）",ex:1},"その他"]},
+    {id:"q2_2", no:"2-2", type:"single", text:"委員会の形", hint:"いちばん近いものを1つ",
+     options:["従来どおりの委員会を続けている","縮小・統合した","必要なときにボランティアを募る形に変えた","委員会をすべて休止・廃止した","その他"]},
+    {id:"q2_2b", no:"2-2付問", type:"multi", text:"いまある委員会", hint:"あてはまるものすべて",
+     showIf:a=>a.q2_2!==3, cond:"2-2で「委員会をすべて休止・廃止した」以外の学校だけ",
+     options:["学級・学年委員","広報委員","校外（安全・校外指導）委員","成人教育委員","ベルマーク委員","保健・厚生委員","推薦・選考委員","その他"]},
+    {id:"q2_3", no:"2-3", type:"single", text:"「1人1回は役員・委員」などの決まりはありますか", hint:"いちばん近いものを1つ",
+     options:["書面の決まりとしてある","書面にはないが、慣習としてある","以前はあったがなくした","ない","わからない"]},
+    {id:"q2_4", no:"2-4", type:"multi", text:"総会の開き方", hint:"直近の総会で行ったものすべて",
+     options:["会場に集まって開催","オンライン会議","書面表決（紙の配布）","書面表決（フォームなどでの電子投票）","その他"]},
+    {id:"q2_5", no:"2-5", type:"single", text:"役員・委員の選出について、あてはまるもの", hint:"いちばん近いものを1つ",
+     options:["今、役員・委員の選出に困っている","以前から、役員・委員の選出には困っていない","以前は困っていたが、今は困っていない"]},
+    {id:"q2_6", no:"2-6", type:"single", text:"役員会（本部役員の会議）を開く頻度", hint:"いちばん近いものを1つ",
+     options:["月に2回以上","月に1回程度","2・3か月に1回程度","学期に1回程度、またはそれより少ない","決まった日はなく、必要なときだけ開く","わからない"]},
+    {id:"q2_7", no:"2-7", type:"multi", text:"役員会の開き方", hint:"あてはまるものすべて",
+     options:["学校などに集まる（対面）","オンライン（Zoom、Teamsなど）","対面とオンラインを組み合わせる（ハイブリッド）","LINEなどのチャットで話し合って決める",{l:"わからない",ex:1},"その他"]},
+  ], fact:{lbl:"いま集まっている回答から", txt:"役員の決め方に「くじ引き」がある学校は、回答が集まり次第ここに表示されます。"}},
+  {id:"c3", title:"個人情報", sub:"名簿の入手・同意・ルール", min:1, questions:[
+    {id:"q3_1", no:"3-1", type:"multi", text:"PTAで使う個人情報の入手の仕方", hint:"あてはまるものすべて",
+     options:["PTAが入会届などで直接取得","学校から提供を受けている","学校が名簿を管理し、PTAは受け取っていない",{l:"個人情報は持っていない",ex:1},{l:"わからない",ex:1}]},
+    {id:"q3_2", no:"3-2", type:"single", text:"学校から個人情報の提供を受けていることについて、保護者の同意を取っていますか", hint:"いちばん近いものを1つ",
+     showIf:a=>(a.q3_1||[]).includes(1), cond:"3-1で「学校から提供を受けている」の学校だけ",
+     options:["書面（フォームを含む）で同意を取っている","説明はしているが、同意は取っていない","説明していない","わからない"]},
+    {id:"q3_3", no:"3-3", type:"single", text:"個人情報の取り扱いのルール（取扱規則など）を作っていますか", hint:"1つ選んでください",
+     options:["作っている","作っていない","わからない"]},
+  ], fact:{lbl:"白書2026年度版では", txt:"個人情報の取扱規則のひな形がほしい、という声が多ければ、市Pで用意することを検討します。"}},
+  {id:"c4", title:"PTA会費", sub:"金額・集め方・スクペイ・教員の会費", min:2, questions:[
+    {id:"q4_1", merit:"区ごと・学校の種別ごとの会費の分布がわかり、会費を見直すときの目安になります（学校名と金額は結びつけません）。", no:"4-1", type:"fee", text:"子どもが1人の家庭の場合、PTA会費は年いくらですか", hint:"年額を数字で入れてください（月額で集めている場合は、12か月分にしてください）",
+     none:"会費はない（集めていない）"},
+    {id:"q4_2", no:"4-2", type:"multi", text:"PTA会費の集め方", hint:"あてはまるものすべて",
+     showIf:a=>hasFee(a), cond:"会費のある学校だけ",
+     options:["学校に集金を依頼している（スクペイ等の学校徴収金システムを含む）","PTA独自に口座振替","PTA独自に現金集金","PTA独自にオンライン決済（決済アプリ・フォーム等）","その他",{l:"わからない",ex:1}]},
+    {id:"q4_3", no:"4-3", type:"single", text:"学校に集金を依頼していることについて、委任状・受任通知書（ガイドライン付録の教育委員会指定様式や独自様式など）を取り交わしていますか", hint:"いちばん近いものを1つ",
+     showIf:a=>hasFee(a)&&(a.q4_2||[]).includes(0), cond:"4-2で「学校に集金を依頼している」の学校だけ",
+     options:["取り交わしている","取り交わしていない","検討中","わからない"]},
+    {id:"q4_4", merit:"各校のスクペイの導入状況と、PTA会費をどう扱っているかがわかります。会費の集め方を決めるときの参考になります。", no:"4-4", type:"single", text:"学校の集金の仕組みの変更（スクペイなど、保護者が支払い方法を選べる方式）の導入状況", hint:"いちばん近いものを1つ",
+     showIf:a=>hasFee(a), cond:"会費のある学校だけ",
+     help:"川崎市立学校（令和8年10月以降導入校など）では、従来の金融機関口座振替から、オンライン集金サービス「スクペイ」へ順次移行しています。",
+     options:["すでに導入済み","導入が決まっている（予定）","導入を見送った（導入しない予定）","未定・聞いていない","わからない"]},
+    {id:"q4_4b", no:"4-4付問", type:"single", text:"スクペイ等での、PTA会費の扱い", hint:"いちばん近いものを1つ",
+     showIf:a=>hasFee(a)&&[0,1].includes(a.q4_4), cond:"4-4で「すでに導入済み」「導入が決まっている（予定）」の学校だけ",
+     options:["学校徴収金とあわせて対応している（または対応予定）","PTA会費の扱いを検討中","PTA会費は対象外（別で集金）","わからない"]},
+    {id:"q4_5", no:"4-5", type:"single", text:"教員から会費を徴収していますか", hint:"いちばん近いものを1つ",
+     showIf:a=>hasFee(a), cond:"会費のある学校だけ",
+     options:["会員申し込みをもらい、会費も頂いている","会員申し込みはなく、会費を頂いている","教員からは会費を取っていない","その他","わからない","答えたくない"]},
+  ], fact:{lbl:"白書2026年度版では", txt:"会費の金額は「区ごと・学校の種別ごと」の分布で紹介します。学校名と金額が結びつく形では出しません。"}},
+  {id:"c5", title:"連絡・ICT", sub:"ミマモルメ・連絡ツール・広報誌・情報発信", min:3, questions:[
+    {id:"q5_1", merit:"2023年の調査からの変化がわかり、ミマモルメの使い方を学校と話し合うときの材料になります。", no:"5-1", type:"single", text:"ミマモルメ（学校の配信システム）をPTAで使えていますか", hint:"いちばん近いものを1つ",
+     help:"2023年度の調査と同じ設問です（変化を見るための定点）。",
+     options:["学校に配信をお願いして使っている","頻度は少ないが、学校に配信をお願いすることがある","まったく使っていない（使えていない）","原則PTAとしては使わず、ほかのツールで配信している","その他"]},
+    {id:"q5_2", no:"5-2", type:"single", text:"PTAのお知らせで、ミマモルメとほかのツールをどう使い分けていますか", hint:"いちばん近いものを1つ",
+     options:["すべてミマモルメ","基本はほかのツールで、必要なときだけミマモルメ","すべてほかのツール","わからない"]},
+    {id:"q5_3", no:"5-3", type:"multi", text:"ミマモルメ以外に、保護者への連絡に使っているもの", hint:"あてはまるものすべて",
+     options:["スクリレ","がくぷり","tetoru（テトル）","マチコミ","らくらく連絡網","さくら連絡網","LINE公式アカウント","LINEオープンチャット","LINEグループ","LINE WORKS","BAND","メール","PTAのホームページ・ブログ","紙の手紙","PTA独自の連絡ツール（自作のアプリやシステムなど）","その他"]},
+    {id:"q5_4", no:"5-4", type:"grid_single", text:"広報誌と運営委員会だよりを、それぞれ年に何回発行していますか", hint:"それぞれ、いちばん近いものを1つ",
+     rows:["広報誌（広報委員会などが作る冊子・紙面）","運営委員会だより（運営委員会の報告など）"],
+     options:["発行していない","年1回","年2・3回","年4〜6回","年7回以上","わからない"]},
+    {id:"q5_5", no:"5-5", type:"single", text:"広報誌（広報委員会などが作るもの）の配り方", hint:"いちばん近いものを1つ",
+     showIf:a=>!(a.q5_4&&a.q5_4[0]===0), cond:"5-4で広報誌を「発行していない」以外の学校だけ",
+     options:["紙だけ","紙とオンライン（PDFの配信、ホームページなど）の両方","オンラインだけ","わからない"]},
+    {id:"q5_6", merit:"うちの発信が、白書の事例集やリンク集で紹介されるかもしれません（紹介するときは事前にご連絡します）。", no:"5-6", type:"links", text:"PTAとして、ホームページやブログ・SNSで情報を発信していますか", hint:"あるものをすべて選んで、URLやアカウント名を入れてください",
+     help:"他校の参考になる発信を、白書の事例集やリンク集で紹介するときの候補にします（紹介するときは事前にご連絡します）。だれでも見られる公開のページだけを入れてください。",
+     items:[["PTAのホームページ","https://"],["ブログ","https://"],["note","https://note.com/…"],["Instagram","@アカウント名 または URL"],["X（旧Twitter）","@アカウント名 または URL"],["Facebook","URL"],["YouTube","URL"],["LINE公式アカウント","@ID または 友だち追加のURL"],["その他","名前とURL"]],
+     none:"どれもしていない"},
+  ], fact:{lbl:"白書2026年度版では", txt:"各校のホームページやSNSの工夫を、事例として紹介する予定です。"}},
+  {id:"c6", title:"地域との連携", sub:"会議・おやじの会・サークル・OB会・活動", min:3, questions:[
+    {id:"q6_1", merit:"他校のPTAが避難所運営会議などにどう関わっているかがわかり、地域とのかかわり方を決める参考になります。", no:"6-1", type:"grid_single", text:"次の会議に、PTAとして参加していますか", hint:"会議ごとに1つ",
+     help:"役員が委員かどうかと、実際に出席しているかを分けて聞いています。",
+     rows:["避難所運営会議","地域教育会議（中学校区）","学校運営協議会（コミュニティ・スクール）"],
+     options:["PTAの役員が委員として、原則出席している","PTAの役員が委員ではあるが、原則出席していない","委員・メンバーではない（声はかかっていない）","委員ではないが、声はかかっている","会議がない・まだ設置されていない","わからない"]},
+    {id:"q6_2", no:"6-2", draft:true, type:"multi", text:"「原則出席している」と答えた会議について、あてはまるもの", hint:"あてはまるものすべて",
+     showIf:a=>Object.values(a.q6_1||{}).includes(0), cond:"6-1で1つでも「原則出席している」の学校だけ",
+     options:["学校や地域の情報が得られて役に立っている","PTAの意見を伝える場になっている","役員の負担が大きい","出席しているが、PTAとして何をすればよいかわからない","その他"]},
+    {id:"q6_3", no:"6-3", type:"single", text:"「おやじの会」はありますか。PTAとの関係でいちばん近いものを1つ", hint:"父親の会など、名前は問いません。保護者や卒業生の保護者の有志が、学校や子どもの活動を手伝う会",
+     options:["PTAの中の組織（委員会・部・サークルなど）としてある","PTAとは別の団体としてあり、行事などでPTAと協力している","PTAとは別の団体としてあり、PTAとのかかわりは特にない","以前はあったが、今は活動していない","ない","わからない"]},
+    {id:"q6_4", no:"6-4", type:"single", text:"PTAが認めているサークル・同好会はありますか", hint:"バレーボール、コーラスなど。規約・総会資料・予算書などに載っているもの",
+     options:["あり、PTAの予算から補助を出している","あるが、PTAの予算からの補助は出していない","以前はあったが、今はない","ない","わからない"]},
+    {id:"q6_4b", no:"6-4付問", type:"text", text:"どんなサークル・同好会がありますか", hint:"例：バレーボール、コーラス、ソフトボール",
+     showIf:a=>[0,1].includes(a.q6_4), cond:"6-4で「あり」「あるが」の学校だけ", rows:2},
+    {id:"q6_5", no:"6-5", type:"single", text:"PTAのOB・OG会（PTA役員経験者や卒業生の保護者の会）はありますか", hint:"いちばん近いものを1つ",
+     options:["PTAの中の組織（委員会・部・サークルなど）としてある","PTAとは別の団体としてあり、行事などでPTAと協力している","PTAとは別の団体としてあり、PTAとのかかわりは特にない","以前はあったが、今は活動していない","ない","わからない"]},
+    {id:"q6_6", no:"6-6", type:"single", text:"PTAを卒業した方や地域の方など、会員ではない人にPTA活動を手伝ってもらう仕組み（サポーター制度など）はありますか", hint:"いちばん近いものを1つ",
+     options:["仕組みとしてある（登録制など）","仕組みはないが、個別にお願いすることがある","以前はあったが、今はない","ない","わからない"]},
+    {id:"q6_7", no:"6-7", type:"multi", text:"PTAが主催または共催で行っている活動", hint:"あてはまるものすべて",
+     options:["フェス・まつりなどのイベント（PTA主催）","フェス・まつりなどのイベント（地域等との共催）","バザー","ベルマークの収集","資源回収（古紙など）",{l:"どれも行っていない",ex:1},"その他"]},
+  ], fact:{lbl:"区ごとに見ると（例）", txt:"避難所運営会議は区役所ごとの仕組みです。白書では「学校がある区」でも集計して比べます。"}},
+  {id:"c7", title:"市P・区Pへの期待", sub:"ガイドライン・知っている取り組み・してほしいこと", min:2, questions:[
+    {id:"q7_1", no:"7-1", type:"single", text:"「川崎市PTAガイドライン」があることを知っていますか", hint:"1つ選んでください",
+     link:{href:"https://www.pta-kawasaki.org/pta-guidelines", label:"正式名称：川崎市PTA適正化・活性化ガイドライン（こちらから読めます）"},
+     options:["知っていて、内容も読んだ","知っているが、内容は読んでいない","知らない"]},
+    {id:"q7_1b", no:"7-1付問", type:"multi", text:"「川崎市PTAガイドライン」を、新規役員さんにどのように共有していますか", hint:"あてはまるものすべて",
+     showIf:a=>[0,1].includes(a.q7_1), cond:"7-1で「知らない」以外の学校だけ",
+     options:["ガイドラインそのものを渡している（紙・データ・URL）","ガイドラインを使って、役員会や引き継ぎで説明している","ガイドラインの解説動画やまとめ資料を紹介している","自校の資料（PTAのしおり、引き継ぎ書など）で同じような内容を説明している","区P・市Pの研修会に参加して学んでもらっている",{l:"特に共有していない",ex:1},"その他"]},
+    {id:"q7_2", no:"7-2", type:"multi", text:"市Pの取り組みのうち、知っているもの", hint:"あてはまるものすべて",
+     options:["広報コンクール","ICT学習会","GIGAスクール授業見学会","Pトーク（区P役員の交流会）","21研","要望活動（市長・教育委員会への要望書）","PTA総合補償制度","個人情報漏えい保険","子どもの24時間総合補償",{l:"どれも知らない",ex:1}]},
+    {id:"q7_3", merit:"多かった声から、区P・市Pの来年度の取り組みが決まります。ここで選んだことが、次の研修や相談窓口になります。", no:"7-3", type:"multi", max:3, text:a=>isMikanyu(a)?"市P・区Pが、どんなことをしてくれたら役に立ちますか":"市P・区Pにしてほしいこと", hint:"3つまで",
+     help:"区P・市Pの来年度の活動を決めるときに使います。",
+     options:["他校の取組事例の紹介","ひな形・書式の提供","研修会・勉強会","自校の学校との困りごとの相談にのる","教育委員会による説明会・情報提供の場（制度や方針の説明など）","役員どうしの交流の場","困ったときに相談できる窓口（会計・個人情報・会員とのトラブルなど）","市や教育委員会への要望の取りまとめ","区P・市Pの会議・動員・アンケートを減らす","会員勧誘の資材・ノウハウ","役員勧誘の資材・ノウハウ","ボランティアポイント制の仕組み（システム）",{l:"特にない",ex:1},"その他"]},
+    {id:"q7_4", no:"7-4", type:"multi", max:3, text:"他校の取組事例を知りたいテーマ", hint:"3つまで",
+     options:["加入・入会","役員の決め方","会費・スクペイ","会費の使い道（公費・私費）","連絡ツール・ICT","行事・イベント","地域との連携","個人情報","その他"]},
+    {id:"q7_5", no:"7-5", type:"multi", text:"区PTA協議会の運営会議の内容を、役員の間でどのように共有していますか", hint:"あてはまるものすべて",
+     showIf:a=>!isMikanyu(a), cond:"区PTA協議会に所属している学校だけ",
+     options:["区P担当の役員が、役員会で口頭で報告している","区Pの資料を役員全員に渡している（紙・データ）","LINEなど役員のグループで共有している","運営委員会で、委員長などにも伝えている",{l:"特に共有していない",ex:1},"区Pの会議に出ていない","わからない","その他"]},
+  ], fact:{lbl:"いま集まっている回答から", txt:"「他校の取組事例の紹介」を選んだ学校が多ければ、白書2026年度版で事例集のページを増やします。"}},
+  {id:"c8", title:"さいごに", sub:"紹介したい取り組み・困りごと", min:2, questions:[
+    {id:"q8_1", no:"8-1", type:"text", text:"他校にも紹介したい取り組みがあれば教えてください", hint:"どのテーマの話かも書き添えてください（例：役員決め、会費、ICTなど）。なければ空欄のままで大丈夫です",
+     ph:"例：【役員決め】ポイント制をやめて、できる人ができることをする「エントリー制」にしました。…", rows:5},
+    {id:"q8_2", no:"8-2", type:"text", text:"困っていること、市P・区Pに相談したいことがあれば教えてください", hint:"なければ空欄のままで大丈夫です", rows:5},
+    {id:"q8_3", no:"8-3", type:"single", text:"さきほどの「紹介したい取り組み」について", hint:"いちばん近いものを1つ",
+     showIf:a=>!!(a.q8_1&&a.q8_1.trim()), cond:"8-1に記入した学校だけ",
+     options:["学校名を伏せて白書に載せてよい。詳しい話を聞かれてもよい","学校名を伏せて白書に載せてよい。話を聞かれるのは難しい","載せる前に、原稿を確認したい","白書には載せないでほしい"]},
+    {id:"q8_3b", no:"8-3付問", type:"contact", text:"ご連絡先", hint:"最初に登録したお名前・メールアドレスを入れてあります。担当の方が別の場合は直してください",
+     showIf:a=>[0,2].includes(a.q8_3), cond:"8-3で「話を聞かれてもよい」「原稿を確認したい」の学校だけ",
+     help:"取材と原稿の確認の連絡にだけ使い、白書には載せません。白書の公開後に削除します。"},
+  ], fact:{lbl:"白書2026年度版では", txt:"いただいた取り組みは、学校名を伏せて「事例集」のページで紹介します。載せる前に、必要に応じてご連絡します。"}},
+];
+const isMikanyu = a => a.q0_1b === MIKANYU;
+const hasFee = a => !(a.q4_1 && a.q4_1.none);
+const ALLQ = () => CHAPTERS.flatMap(c=>c.questions);
+const QD = id => ALLQ().find(q=>q.id===id);
+const isOther = o => /^その他/.test(optL(o));
+
+/* 章のおわりのスタンプ（ちょっとふざける） */
+const STAMPS = [
+  {t:"はじめの<br>一歩",   c:"#2b8a5e", r:-10, q:"ようこそ！ ここまで約1分。カップラーメンより早いです。"},
+  {t:"入会のナゾ<br>解明",  c:"#c2571a", r:-14, q:"「入会は自由です」と言える学校、かっこいい。"},
+  {t:"くじ運<br>不要",     c:"#7b4bb7", r:8,   q:"役員決めの話で胸がざわついた方、深呼吸をどうぞ。あなたは今、答える側です。"},
+  {t:"個人情報<br>鉄壁",    c:"#1f5f99", r:-6,  q:"名簿の話、おつかれさまでした。鍵はかけましたか？（物理的に）"},
+  {t:"会費の<br>番人",     c:"#b8860b", r:12,  q:"スクペイ、ちゃんと覚えました。たぶん来年も覚えています。"},
+  {t:"既読<br>つけました",  c:"#2b8a5e", r:-12, q:"連絡ツールの数、思ったより多くなかったですか？"},
+  {t:"地域の<br>顔",       c:"#c2571a", r:6,   q:"おやじの会の皆さんにも、心の中で拍手を。"},
+  {t:"市P・区Pに<br>もの申す", c:"#7b4bb7", r:-8, q:"ご意見、しかと受け取りました。市P・区Pは少し背筋が伸びました。"},
+  {t:"白書の<br>共著者",    c:"#d23a3a", r:-15, q:"これであなたも、川崎市PTA白書2026年度版の共著者です（ほんとうに）。"},
+];
+/* 章のおわりの「予想クイズ」：答え合わせは締切後にメールで */
+const RANGES = ["3割未満","3〜5割","5〜7割","7割以上"];
+const QUIZ = [
+  {q:"白書2026年度版、市内の何割の学校が答えると思いますか？", o:["5割未満","5〜7割","7〜9割","9割以上"]},
+  {q:"入会の意思を「毎年、書面で」確認している学校は、市内で何割？", o:RANGES},
+  {q:"役員の決め方に「くじ引き」がある学校は、何割？", o:RANGES},
+  {q:"個人情報の取扱規則を作っている学校は、何割？", o:RANGES},
+  {q:"PTA会費をスクペイで一括対応する学校は、何割？", o:RANGES},
+  {q:"LINE（公式・グループなど）を連絡に使っている学校は、何割？", o:RANGES},
+  {q:"「おやじの会」がある学校は、何割？", o:RANGES},
+  {q:"川崎市PTAガイドラインを「読んだ」学校は、何割？", o:RANGES},
+  {q:"市P・区Pにしてほしいことの1位は、どれだと思いますか？", o:["他校の事例紹介","相談窓口","研修会","会議・動員を減らす"]},
+];
+CHAPTERS.forEach(c=>{ c.questions = c.questions || []; });
+
+/* ============================================================
+   状態
+   ============================================================ */
+const LS_KEY = "kawasaki-pta-hakusho-2026";
+let S = load() || {screen:"top", answers:{}, done:{}, ch:0, qi:0};
+S.screen = "top"; S.dupe = null; S.busy = false;   // ページを開いたら必ずトップから
+function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){} }
+function load(){ try{return JSON.parse(localStorage.getItem(LS_KEY))}catch(e){return null} }
+function resetAll(){ localStorage.removeItem(LS_KEY); S={screen:"top",answers:{},done:{},ch:0,qi:0}; render(); }
+function go(screen,extra){ Object.assign(S,{screen},extra||{}); save(); render(); window.scrollTo(0,0); }
+const A = ()=>S.answers;
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const optL = o=>typeof o==="string"?o:o.l;
+const optEx = o=>typeof o==="object"&&o.ex;
+const doneCount = ()=>CHAPTERS.filter(c=>S.done[c.id]).length;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ============================================================
+   画面
+   ============================================================ */
+const $app = document.getElementById("app");
+function render(){
+  const f = SCREENS[S.screen] || SCREENS.top;
+  $app.innerHTML = f();
+  const focus = $app.querySelector("[data-autofocus]");
+  if(focus) focus.focus({preventScroll:true});
+}
+
+function header(label){
+  const pct = Math.round(doneCount()/CHAPTERS.length*100);
+  const left = CHAPTERS.filter(c=>!S.done[c.id]).reduce((s,c)=>s+c.min,0);
+  return `<header class="top"><div class="crumbs"><span>${label||""}</span><span>あと約<b>${left}</b>分</span></div>
+    <div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="全体の進み具合"><i style="width:${pct}%"></i></div></header>`;
+}
+function footer(inner){ return `<div class="footer"><div class="in">${inner}</div></div>`; }
+
+const heroArt = `<svg width="170" height="120" viewBox="0 0 170 120" aria-hidden="true">
+  <rect x="58" y="40" width="80" height="60" rx="4" fill="#fff"/><polygon points="52,44 98,14 144,44" fill="#2b8a5e"/>
+  <rect x="90" y="70" width="16" height="30" fill="#ffc845"/><rect x="68" y="52" width="14" height="12" fill="#cfe9da"/><rect x="114" y="52" width="14" height="12" fill="#cfe9da"/>
+  <circle cx="30" cy="78" r="12" fill="#ffc845"/><rect x="20" y="90" width="20" height="26" rx="8" fill="#f08a5d"/>
+  <circle cx="150" cy="86" r="8" fill="#f2b8a0"/><rect x="143" y="94" width="14" height="20" rx="6" fill="#2b8a5e"/>
+  <circle cx="22" cy="20" r="9" fill="#ffc845" opacity=".7"/></svg>`;
+
+const SCREENS = {
+/* ---------- ① トップ ---------- */
+top(){
+  return `<main>
+  <div class="hero"><span class="tag">川崎市PTA白書2026年度版</span>
+    <h1>みんなでつくる、<br>川崎のPTAの“いま”</h1>
+    <p class="muted" style="max-width:15em">各校のPTAの今を持ち寄って、市全体の地図をつくります。</p>${heroArt}</div>
+  <div class="points"><div><b>約20分</b>所要時間<br>（章ごとに区切れます）</div><div><b>途中保存</b>続きから</div><div><b>匿名</b>学校名は<br>公表しません</div></div>
+  <div class="card" style="border:2px dashed var(--green);background:#fff">
+    <b>📋 先に設問を見て、準備してから答えられます</b>
+    <p class="muted" style="margin:4px 0 10px;font-size:14px">全部の設問をスプレッドシートにまとめました。役員会で相談したり、数字（会員数・会費など）を調べておいたりしてから入力すると、スムーズです。</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" class="btn btn-sub" style="font-size:15px;padding:12px" onclick="dlQuestions()">⬇ 設問一覧をダウンロード（Excel）</button>
+    </div>
+    ${isClosed()?"":`<p class="muted" style="margin:8px 0 0;font-size:12px">※ 回答するときは、下の「学校を選んではじめる」から入力画面にすすんでください。</p>`}
+  </div>
+  ${S.done&&S.done.c0?`<div class="card" style="background:var(--sun-l);border:2px solid var(--sun)"><b>この端末に、途中まで答えた回答が保存されています</b><br><span class="muted">${esc(orgName(A()))}・スタンプ ${doneCount()} / ${CHAPTERS.length}</span>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-main" style="font-size:15px;padding:12px" onclick="go('map')">保存した続きから回答を続ける</button><button class="btn btn-sub" style="font-size:15px;padding:12px;flex:0 0 38%" onclick="resetAll()">最初から</button></div></div>`:""}
+  ${isClosed()?`<div class="card" style="border:2px solid var(--warn)"><b>回答の受付は終了しました</b><br><span class="muted">たくさんのご回答、ありがとうございました。回答した内容は、下の「保存した続きから回答を続ける」から見られます（直すことはできません）。</span></div>`:`
+  <button class="btn btn-main" style="font-size:19px;padding:18px" onclick="${S.done&&S.done.c0?"resetAll();go('q0',{qi:0})":"go('q0',{qi:0})"}">学校を選んではじめる</button>
+  <p class="muted" style="text-align:center;margin:8px 0 4px">区PTA協議会に未加入のPTAも、ここから答えられます</p>
+  <p style="text-align:center;margin:0 0 18px;font-weight:700">締切：${CONFIG.DEADLINE_TEXT}</p>`}
+  <div class="card">
+    <h2 style="font-size:17px">保存した続きから回答を続ける</h2>
+    <p class="muted">メールで届いた「再開用のURL」を開くと、続きから答えられます。<br>URLが開けないときは、メールに書かれた<b>パスコード</b>を入れてください。</p>
+    <label for="code" class="sr">パスコード</label>
+    <input id="code" type="text" class="code" placeholder="パスコード（例：7K3Q-M2PA）" autocomplete="off" maxlength="9">
+    <p class="muted" id="codeMsg" style="margin:8px 0 0;min-height:1.5em"></p>
+    <button class="btn btn-sub" onclick="resume()">${isClosed()?"回答を見る":"回答を続ける"}</button>
+  </div>
+  <p class="muted">結果は「川崎市PTA白書2026年度版」として公開します（${CONFIG.PUBLISH_TEXT?CONFIG.PUBLISH_TEXT+"予定":"公開の時期は決まりしだいお知らせします"}）。学校名は出しません。<br>問い合わせ：所属の区PTA協議会、または川崎市PTA連絡協議会 事務局</p>
+  </main>`;
+},
+
+/* ---------- ③ 0章：所在区 → 学校名 → 所属区P協 ---------- */
+q0(){
+  const a=A(); const step=S.qi;
+  let body="", canNext=false, title="";
+  if(step===0){
+    title="さあ、あなたの学校を探してみよう！";
+    body=`<p class="hint">学校名で探すか、学校がある区から選んでください</p>
+      <label for="gq" class="kindhd" style="display:block">学校名で探す</label>
+      <input type="search" id="gq" placeholder="例：はるひ野、田島" oninput="searchAll(this.value)" autocomplete="off">
+      <div class="school-list" id="glist"></div>
+      <p class="kindhd" style="margin-top:18px">学校がある区から選ぶ <span class="muted" style="font-weight:400">（学校の住所の区。PTA協議会の区ではありません）</span></p>
+      <div class="opts cols2">${WARDS.map(w=>opt(w,a.q0_1===w,`pickWard('${w}')`)).join("")}</div>`;
+    canNext=!!a.q0_1;
+  }else if(step===1){
+    title="学校名を選んでください";
+    const list=SCHOOLS[a.q0_1]||[];
+    body=`<p class="hint">${esc(a.q0_1)}にある学校です。名前の一部で探せます</p>
+      <input type="search" id="sq" placeholder="例：中原" oninput="filterSchools(this.value)" aria-label="学校名で探す">
+      <div class="school-list" id="slist">${["小学校","中学校","小・中学校","特別支援校"].map(k=>{
+        const xs=list.filter(n=>KIND[n]===k); if(!xs.length) return "";
+        return `<p class="kindhd">${k}（${xs.length}校）</p>`+xs.map(n=>opt(n,a.q0_3===n,`pickSchool('${n}')`,false,`<small>${esc(ADDR[n].replace(a.q0_1,""))}</small>`)).join("");
+      }).join("")}</div>
+      ${S.dupe?`<div class="confirm-box" role="alert"><b>${esc(S.dupe)}は、すでに回答が${S.dupeSubmitted?"提出されています":"始まっています"}</b><br><span class="muted">同じPTAのほかの役員さんが答えているかもしれません。</span>
+        <div class="btns" style="flex-direction:column"><button class="btn btn-main" onclick="document.getElementById('code2').hidden=false">保存した続きから回答を続ける</button>
+        <div id="code2" hidden><p class="muted" style="margin:4px 0 0">最初に答えはじめた方のメールに、再開用のURLとパスコードが届いています。その方に確かめるか、市P事務局へお問い合わせください。</p></div>
+        <button class="btn btn-sub" onclick="forceSchool()">新しく答えはじめる<br><small style="font-weight:400">あとから提出された回答を、正式な回答にします</small></button></div></div>`:""}
+      <p class="muted" style="margin-top:10px">一覧にない場合：<button class="linkbtn" onclick="document.getElementById('oth').hidden=false">学校名を入力する</button></p>
+      <div id="oth" hidden><input type="text" id="othIn" placeholder="学校名" aria-label="学校名を入力"><button class="btn btn-sub" style="margin-top:8px" onclick="otherSchool()">この学校名で次へ</button></div>`;
+    canNext=!!a.q0_3;
+  }else if(step===2){
+    title="所属している区PTA協議会を教えてください";
+    if(!a.q0_1b) a.q0_1b = a.q0_1+"PTA協議会";
+    const diff = a.q0_1b!==MIKANYU && a.q0_1b!==a.q0_1+"PTA協議会";
+    body=`<p class="hint">学校がある区（${esc(a.q0_1)}）を選んであります。<b>ほかの区のPTA協議会に所属している場合や、未加入の場合は選び直してください。</b></p>
+      <div class="opts">${AFFILS.map(x=>{
+        const sub = x===a.q0_1+"PTA協議会"?"<small>学校がある区と同じ</small>": x===MIKANYU?"<small>どの区のPTA協議会にも入っていない</small>":"";
+        return opt(x,a.q0_1b===x,`setA('q0_1b','${x}');render()`,false,sub);
+      }).join("")}</div>
+      ${diff?`<div class="confirm-box" role="status"><b>確認です</b><br>${esc(a.q0_1)}にある学校で、<b>${esc(a.q0_1b)}</b>に所属している、でよろしいですか？<br><span class="muted">区の境の近くの学校などで、こうした場合があります。</span></div>`:""}
+      ${a.q0_1b===MIKANYU?`<div class="confirm-box" role="status">未加入のPTAのご回答も、白書の大切な材料です。<br><span class="muted">区PTA協議会に関する一部の設問は出てきません。</span></div>`:""}`;
+    canNext=!!a.q0_1b;
+  }else if(step===3){
+    title="学校とPTAのことを教えてください";
+    body=`<label class="kindhd" for="q04" style="display:block">児童・生徒数（2026年5月1日時点） <span class="pill">必須</span></label>
+      <p class="hint" style="margin:2px 0 6px">学校全体の人数です。おおよそでかまいません。</p>
+      <div class="numrow"><input id="q04" type="number" inputmode="numeric" min="1" value="${esc(a.q0_4??"")}" oninput="setA('q0_4',this.value===''?'':Number(this.value));chk04()" placeholder="例：620"><span>人</span></div>
+      <p class="muted" id="q04msg" style="margin:6px 0 0;min-height:1.5em">${q04ok(a.q0_4)||a.q0_4===undefined||a.q0_4===""?"":'<span style="color:var(--warn)">数字をご確認ください（1〜2,000人）</span>'}</p>
+      <p class="kindhd" style="margin-top:20px">保護者の組織の形</p>
+      <p class="hint" style="margin:2px 0 6px">いちばん近いものを1つ</p>
+      <div class="opts">${Q05.map((o,i)=>opt(o,a.q0_5===i,`setA('q0_5',${i});render()`)+(isOther(o)&&a.q0_5===i?otherBox("q0_5"):"")).join("")}</div>`;
+    canNext=q04ok(a.q0_4);
+  }else{
+    title="回答してくださる方について教えてください";
+    if(!a.q0_org) a.q0_org=(a.q0_3||"")+"PTA";
+    body=`
+      <label class="kindhd" for="og" style="display:block">PTA（またはそれに当たる組織）の名称 <span class="pill">必須</span></label>
+      <p class="hint" style="margin:2px 0 6px">「PTA」以外の名称（保護者会、PTCA、◯◯の会 など）の場合は、正式な名称に直してください。</p>
+      <input id="og" type="text" value="${esc(a.q0_org)}" oninput="setA('q0_org',this.value.trim());chk3()" placeholder="例：◯◯小学校PTA">
+      <p class="kindhd" style="margin-top:16px">その組織での役職 <span class="pill">必須</span></p>
+      <p class="hint" style="margin:2px 0 6px">呼び方が違う場合は、いちばん近いものを選んでください。</p>
+      <div class="opts cols2">${ROLES.map(r=>opt(r,a.q0_role===r,`setA('q0_role','${r}');render()`)).join("")}</div>
+      <label class="muted" for="rn" style="display:block;margin-top:8px;font-size:13px">役職の名称（任意。例：代表幹事、運営委員長）</label>
+      <input id="rn" type="text" value="${esc(a.q0_rolename||"")}" oninput="setA('q0_rolename',this.value.trim())" style="font-size:16px;padding:10px">
+      <label class="kindhd" for="nm" style="display:block;margin-top:16px">お名前 <span class="pill">必須</span></label>
+      <input id="nm" type="text" autocomplete="name" value="${esc(a.q0_name||"")}" oninput="setA('q0_name',this.value.trim());chk3()" placeholder="例：川崎 花子">
+      <label class="kindhd" for="ml" style="display:block;margin-top:16px">メールアドレス <span class="pill">必須</span></label>
+      <input id="ml" type="email" inputmode="email" autocomplete="email" value="${esc(a.q0_mail||"")}" oninput="setA('q0_mail',this.value.trim());chk3()" placeholder="例：pta@example.com">
+      <label class="kindhd" for="ml2" style="display:block;margin-top:10px">メールアドレス（確認のため、もう一度） <span class="pill">必須</span></label>
+      <input id="ml2" type="email" inputmode="email" autocomplete="off" value="${esc(a.q0_mail2||"")}" oninput="setA('q0_mail2',this.value.trim());chk3()" onpaste="return false" placeholder="もう一度入力してください">
+      <p class="muted" id="mlmsg" style="margin:6px 0 0;min-height:1.5em"></p>
+      <p class="muted" style="font-size:13px">お名前・メールアドレスは、再開用のご案内と、この調査についてのご連絡にだけ使います。白書には載せず、白書の公開後に削除します。役職は、同じ学校から2つの回答が届いたときの確認に使います。</p>
+      <div class="confirm-box" style="margin:16px 0 0;border-color:var(--green);background:var(--green-l)">
+        <b>「登録して次へ進む」を押すと、入力いただいたメールアドレスに、<br>「途中から再開できるURL」と「パスコード」をお送りします。</b>
+        <ul style="margin:8px 0 0;padding-left:1.2em;font-size:14px">
+          <li>途中でやめても、別のスマホやパソコンから続きを答えられます</li>
+          <li>ほかの役員さんにURLとパスコードを渡せば、続きの回答を引き継ぐことができます</li>
+          <li>締切までは、提出したあとも同じURLから直せます</li>
+        </ul></div>`;
+    canNext=ok3();
+  }
+  const back = step===0 ? "go('top')" : "S.dupe=null;S.qi--;save();render()";
+  const lbl = step===4 ? "登録して次へ進む" : step===2 && a.q0_1b && a.q0_1b!==a.q0_1+"PTA協議会" && a.q0_1b!==MIKANYU ? "はい、これで次へ" : "次へ";
+  return header(`基本情報　${step+1} / 5`) + `<main><h1>${title}</h1>${body}</main>` +
+    footer(`<button class="btn btn-sub btn-back" onclick="${back}">戻る</button><button class="btn btn-main" id="next0btn" ${canNext?"":"disabled"} onclick="${step<4?"next0()":"finish0()"}">${lbl}</button>`);
+},
+
+/* ---------- ④ 章の一覧（すごろく） ---------- */
+map(){
+  const a=A(); const nextIdx = CHAPTERS.findIndex(c=>!S.done[c.id]);
+  const issued = S.webCode ? `<div class="card" style="background:var(--sun-l)">
+      ${mailLine(a)}
+      <p class="muted" style="margin:8px 0 0">途中でやめても、メールのURLから続きを答えられます。ほかの役員さんに続きを引き継ぐときは、URLとパスコードを渡してください。</p>
+      <p style="margin:10px 0 0">パスコード：<b class="code">${S.webCode}</b></p>
+      <p class="muted" style="margin:4px 0 0;font-size:13px">メールが届かないときは、迷惑メールのフォルダを確かめるか、このパスコードを控えてください。<button class="linkbtn" onclick="S.qi=4;go('q0')">メールアドレスを直す</button></p></div>`:"";
+  return header("章の一覧") + `<main>
+    <h1>${esc(orgName(a))}の<br>回答すごろく</h1>
+    <p class="muted">${doneCount()} / ${CHAPTERS.length} 章 済み。どの章からでも答えられます。</p>
+    ${issued}
+    <div class="map"><div class="road"></div>
+    ${CHAPTERS.map((c,i)=>{
+      const done=S.done[c.id]; const now=i===nextIdx;
+      const n=c.questions.filter(q=>!q.showIf||q.showIf(a)).length;
+      return `<button class="stop ${done?"done":""} ${now?"now":""}" onclick="openCh(${i})">
+        <span class="badge">${done?"✓":i}</span>
+        <span class="t"><b>${esc(c.title)}</b><span>${esc(c.sub)}・約${c.min}分</span></span>
+        <span class="st">${done?"済":now?"つぎ":""}</span></button>`;
+    }).join("")}</div>
+    ${nextIdx<0?(S.submitted?`<p class="muted">提出済みです。直したところがあれば、もう一度「回答を送る」を押してください。</p>`:"")+`<button class="btn btn-main" onclick="submitAll()">回答を送る</button>`:""}
+    <p class="sync" id="syncmsg">${syncText()}</p>
+  </main>` + (nextIdx>=0?footer(`<button class="btn btn-main" onclick="openCh(${nextIdx})">${nextIdx===0?"はじめる":"つぎの章へ"}</button>`):"");
+},
+
+/* ---------- ⑤ 章のとびら ---------- */
+door(){
+  const c=CHAPTERS[S.ch]; const vis=c.questions.filter(q=>!q.showIf||q.showIf(A()));
+  return header(`${S.ch}. ${c.title}`) + `<main>
+    <div class="hero" style="text-align:center"><span class="tag">第${S.ch}章</span><h1 style="margin-top:14px">${esc(c.title)}</h1><p class="muted">${esc(c.sub)}について聞きます。約${c.min}分です。</p></div>
+    ${vis.length?`<div class="card"><b>この章で聞くこと（${vis.length}問）</b><ul style="margin:8px 0 0;padding-left:1.2em;font-size:15px">${vis.map(q=>`<li>${esc(typeof q.text==="function"?q.text(A()):q.text)}</li>`).join("")}</ul></div>`:""}
+    <div class="card" style="display:flex;gap:12px;align-items:center"><div class="stamp" style="width:64px;height:64px;font-size:11px;border-width:3px;flex:none;border-color:${STAMPS[S.ch].c};color:${STAMPS[S.ch].c};transform:rotate(${STAMPS[S.ch].r}deg);opacity:.35"><span>${STAMPS[S.ch].t}</span></div>
+      <div><b>この章を終えると、スタンプがもらえます</b><br><span class="muted">いま ${doneCount()} / ${CHAPTERS.length} こ。途中でやめても、答えたところまで自動で保存されます。</span></div></div>
+  </main>` + footer(`<button class="btn btn-sub" style="flex:0 0 36%;font-size:15px" onclick="go('map')">章の一覧</button><button class="btn btn-main" data-autofocus onclick="go('q',{qi:firstQ(S.ch,0)})">続きをはじめる</button>`);
+},
+
+/* ---------- ⑥ 設問 ---------- */
+q(){
+  const c=CHAPTERS[S.ch]; const q=c.questions[S.qi]; const a=A();
+  const vis=c.questions.filter(x=>!x.showIf||x.showIf(a)); const pos=vis.indexOf(q)+1;
+  const text = typeof q.text==="function"?q.text(a):q.text;
+  let body="";
+  if(q.type==="single"){
+    body=`<div class="opts">${q.options.map((o,i)=>opt(optL(o),a[q.id]===i,`pickSingle('${q.id}',${i})`)+(isOther(o)&&a[q.id]===i?otherBox(q.id):"")).join("")}</div>`;
+  }else if(q.type==="multi"){
+    const sel=a[q.id]||[]; const full=q.max&&sel.length>=q.max;
+    body=(q.max?`<p class="hint" id="maxmsg"><b>あと${q.max-sel.length}つ</b>選べます</p>`:"")+
+      `<div class="opts">${q.options.map((o,i)=>opt(optL(o),sel.includes(i),`pickMulti('${q.id}',${i})`,true,"",full&&!sel.includes(i))+(isOther(o)&&sel.includes(i)?otherBox(q.id):"")).join("")}</div>`;
+  }else if(q.type==="links"){
+    const v=a[q.id]||{sel:[],url:{}};
+    body=`<div class="opts">${q.items.map(([lb,ph],i)=>{ const on=v.sel.includes(i);
+        return opt(lb,on,`pickLink('${q.id}',${i})`,true)+(on?`<input type="text" class="other-input" style="font-size:16px;padding:10px;margin-top:-4px" placeholder="${esc(ph)}" aria-label="${esc(lb)}のURL" value="${esc(v.url[i]||"")}" oninput="setLinkUrl('${q.id}',${i},this.value)">`:"");
+      }).join("")}${opt(q.none,!!v.none,`pickLink('${q.id}',-1)`,true)}</div>`;
+  }else if(q.type==="number"){
+    body=`<div class="numrow"><input id="qin" type="number" inputmode="numeric" min="0" value="${esc(a[q.id]??"")}" oninput="setNum('${q.id}',this.value)" aria-label="${esc(text)}"><span>${esc(q.unit||"")}</span></div>`;
+  }else if(q.type==="fee"){
+    const v=a[q.id]||{};
+    body=`<div class="numrow"><span>年</span><input id="qin" type="number" inputmode="numeric" min="0" step="100" value="${esc(v.yen??"")}" ${v.none?"disabled":""} oninput="setFee('${q.id}',this.value)" aria-label="年額（円）" placeholder="例：3000"><span>円</span></div>
+      <p class="muted" id="feemsg" style="margin:6px 0 0;min-height:1.5em">${feeMsg(v.yen)}</p>
+      <div class="opts" style="margin-top:4px">${opt(q.none,!!v.none,`toggleFeeNone('${q.id}')`,true)}</div>`;
+  }else if(q.type==="text"){
+    body=`<textarea id="qin" rows="${q.rows||4}" oninput="setA('${q.id}',this.value);updNext()" placeholder="${esc(q.ph||"")}" aria-label="${esc(text)}">${esc(a[q.id]||"")}</textarea>`;
+  }else if(q.type==="contact"){
+    if(!a[q.id]) a[q.id]={name:a.q0_name||"", mail:a.q0_mail||""};
+    const v=a[q.id];
+    body=`<label class="kindhd" for="cn" style="display:block">お名前</label>
+      <input id="cn" type="text" autocomplete="name" value="${esc(v.name)}" oninput="A()['${q.id}'].name=this.value.trim();save();updNext()">
+      <label class="kindhd" for="cm" style="display:block;margin-top:14px">メールアドレス</label>
+      <input id="cm" type="email" inputmode="email" autocomplete="email" value="${esc(v.mail)}" oninput="A()['${q.id}'].mail=this.value.trim();save();updNext();document.getElementById('cmmsg').innerHTML=this.value&&!MAILRE.test(this.value.trim())?'<span style=&quot;color:var(--warn)&quot;>メールアドレスの形をご確認ください</span>':''">
+      <p class="muted" id="cmmsg" style="margin:6px 0 0;min-height:1.5em"></p>`;
+  }else if(q.type==="grid_single"||q.type==="grid_multi"){
+    const multi=q.type==="grid_multi";
+    body=q.rows.map((r,ri)=>{
+      const v=(a[q.id]||{})[ri]; const done=multi?(v&&v.length):v!==undefined;
+      return `<div class="rowcard ${done?"done":""}"><h3><span class="no">${ri+1}/${q.rows.length}</span>${esc(r)}</h3>
+        <div class="opts">${q.options.map((o,i)=>opt(optL(o),multi?(v||[]).includes(i):v===i,`pickGrid('${q.id}',${ri},${i},${multi})`,multi)).join("")}</div></div>`;
+    }).join("");
+  }
+  const hasAns = answered(q,a[q.id]);
+  return header(`${S.ch}. ${c.title}　${pos} / ${vis.length}`) + `<main>
+    <p class="qno">${esc(q.no||"")}</p>
+    <h1 style="font-size:21px">${esc(text)}</h1>
+    <p class="hint">${esc(q.hint||"")}</p>
+    ${q.merit?`<p class="merit"><b>答えるとこんないいこと</b>${esc(q.merit)}</p>`:""}
+    ${q.link?`<p class="qlink"><a href="${esc(q.link.href)}" target="_blank" rel="noopener">${esc(q.link.label)} ↗</a></p>`:""}
+    ${q.help?`<details class="q-help"><summary>この質問について</summary><div>${esc(q.help)}</div></details>`:""}
+    ${body}
+  </main>` + footer(`<button class="btn btn-sub btn-back" onclick="prevQ()">戻る</button><button class="btn btn-main" id="nextqbtn" onclick="nextQ()">${hasAns?"次へ":"とばして次へ"}</button>`);
+},
+
+/* ---------- ⑦ 章のおわり ---------- */
+chend(){
+  const c=CHAPTERS[S.ch]; const a=A(); const st=STAMPS[S.ch]; const qz=QUIZ[S.ch];
+  const myAffil = isMikanyu(a)?null:(a.q0_1b||"").replace("PTA協議会","");
+  return header(`${S.ch}. ${c.title}`) + `<main>
+    <div class="stamp-wrap"><div class="stamp ${reduceMotion?"":"anim"}" style="border-color:${st.c};color:${st.c};--r:${st.r}deg;transform:rotate(${st.r}deg)"><span><small>第${S.ch}章</small>${st.t}</span></div></div>
+    <p style="text-align:center;font-weight:700;font-size:18px;margin-bottom:4px">「${esc(c.title)}」クリア！</p>
+    <p style="text-align:center" class="muted">${esc(st.q)}</p>
+    <p style="text-align:center;font-size:13px;margin-top:-4px">スタンプ ${doneCount()} / ${CHAPTERS.length} こ</p>
+    ${S.ch===0&&S.webCode?`<div class="card" style="background:var(--sun-l)">${mailLine(a)}<br>パスコード：<b class="code">${S.webCode}</b></div>`:""}
+    <div class="quiz"><div class="lbl">【予想クイズ】　答え合わせは締切後にメールでお送りしますのでお楽しみに！</div>
+      <p style="margin:6px 0 0;font-weight:700">${esc(qz.q)}</p>
+      <div class="opts">${qz.o.map((o,i)=>opt(o,S.quiz&&S.quiz[S.ch]===i,`pickQuiz(${S.ch},${i})`)).join("")}</div>
+      ${S.quiz&&S.quiz[S.ch]!==undefined?`<p class="muted" style="margin:8px 0 0;font-size:13px">予想「${esc(qz.o[S.quiz[S.ch]])}」で受け付けました。当たるかな？</p>`:""}</div>
+    ${c.fact?`<div class="fact"><div class="lbl">${esc(c.fact.lbl)}</div>${esc(c.fact.txt)}</div>`:""}
+    <div class="fact" style="border-color:var(--green)"><div class="lbl">区対抗！ 回答率レース（提出済みの学校）</div>
+      ${gauges(myAffil)}</div>
+    <p class="sync" id="syncmsg">${syncText()}</p>
+  </main>` + footer(`<button class="btn btn-sub" style="flex:0 0 40%" onclick="sync();go('map')">保存してやめる</button><button class="btn btn-main" data-autofocus onclick="nextCh()">${CHAPTERS.findIndex(x=>!S.done[x.id])<0?"回答を送る":"次の章へ"}</button>`);
+},
+
+/* ---------- ⑧ 完了 ---------- */
+complete(){
+  const a=A(); const mik=isMikanyu(a);
+  const pick=id=>typeof a[id]!=="number"?"（未回答）":optL(QD(id).options[a[id]]);
+  const multi=id=>(Array.isArray(a[id])?a[id]:[]).map(i=>optL(QD(id).options[i])).join("、")||"（未回答）";
+  const fee=a.q4_1?(a.q4_1.none?"会費なし":(a.q4_1.yen!==""&&a.q4_1.yen!==undefined?`年 ${Number(a.q4_1.yen).toLocaleString()} 円`:"（未回答）")):"（未回答）";
+  const rk = S.rank||{}; const myAff=(a.q0_1b||"").replace("PTA協議会","");
+  const no = mik ? (rk.all?`川崎市で ${rk.all} 番目`:"") : (rk.affil?`${myAff}PTA協議会で ${rk.affil} 番目`:"");
+  const early = rk.affil&&rk.affil<=20 ? (rk.affil===1?(mik?"未加入PTAで 1番乗り":"区で 1番乗り！"):rk.affil<=3?"区で 早い者 トップ3":rk.affil<=10?"区で 早い者 トップ10":"区で 早い者 トップ20") : "";
+  return `<main style="padding-top:20px">
+    ${badgeSvg()}
+    <h1 style="text-align:center">ありがとうございました！</h1>
+    ${S.readonly?`<p class="note-proto" style="text-align:center">受付は終了しました。回答した内容を表示しています（直すことはできません）</p>`:""}
+    ${no?`<p style="text-align:center">${esc(orgName(a))}は、<b>${no}</b>の回答です。</p>`:`<p style="text-align:center">${esc(orgName(a))}のご回答を受け付けました。</p>`}
+    ${early?`<p style="text-align:center;margin-top:-4px"><span class="pill" style="font-size:13px;background:var(--sun);color:var(--ink)">${early}</span></p>`:""}
+    <button class="btn btn-sub" onclick="saveBadge()">協力校バッジを保存する</button>
+    <div class="card" style="margin-top:16px"><b>スタンプラリー ${doneCount()} / ${CHAPTERS.length}</b>
+      <div class="rally">${CHAPTERS.map((c,i)=>S.done[c.id]?`<div class="s" style="border-color:${STAMPS[i].c};color:${STAMPS[i].c};transform:rotate(${STAMPS[i].r}deg)"><span>${STAMPS[i].t}</span></div>`:`<div class="s off">第${i}章<br>まだ</div>`).join("")}</div>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">予想クイズ：${Object.keys(S.quiz||{}).length}問に回答済み。答え合わせは締切後にメールで届きます。</p></div>
+    <div class="card" style="border:2px solid var(--sun)"><b>締切後のおたのしみ（回答してくださった学校だけ）</b>
+      <div class="perk"><i>1</i><div><b>結果をひと足先に</b><br><span class="muted">白書の公開より前に、同じURLで市全体・区ごとの結果を見られます。</span></div></div>
+      <div class="perk"><i>2</i><div><b>うちのPTA vs 川崎市</b><br><span class="muted">自校の答えが、市全体や同じ区のなかでどのあたりかがわかる「くらべるカード」。</span></div></div>
+      <div class="perk"><i>3</i><div><b>予想クイズの答え合わせ</b><br><span class="muted">全問正解の学校は、白書で「名予想PTA」として（学校名を伏せて）ご紹介…するかも。</span></div></div>
+</div>
+    <div class="ptacard"><div class="hd"><b>うちのPTAカード 2026</b><span class="muted">${esc(orgName(a))}</span></div>
+      <ul>
+        <li>学校がある区：${esc(a.q0_1||"")}／所属：${esc(a.q0_1b||"")}</li>
+        <li>児童・生徒数：${a.q0_4?esc(a.q0_4)+" 人":"（未回答）"}</li>
+        <li>入会の確認：${esc(pick("q1_2"))}</li>
+        <li>入会が自由であることの説明：${esc(multi("q1_1"))}</li>
+        <li>委員会の形：${esc(pick("q2_2"))}</li>
+        <li>PTA会費（子ども1人）：${esc(fee)}</li>
+        <li>保護者への連絡（ミマモルメ以外）：${esc(multi("q5_3"))}</li>
+        <li>市P・区Pに期待すること：${esc(multi("q7_3"))}</li>
+      </ul>
+      <p class="muted" style="margin:10px 0 0;font-size:12px">次の役員さんへの引き継ぎにも使えます。</p></div>
+    <button class="btn btn-sub" onclick="window.print()">うちのPTAカードを保存する（印刷・PDF）</button>
+    <div class="fact" style="border-color:var(--green)"><div class="lbl">区対抗！ 回答率レース（提出済みの学校）</div>${gauges(mik?null:myAff)}</div>
+    <p class="muted">締切（${CONFIG.DEADLINE_TEXT}）までは、メールのURLから回答を直せます。白書は${CONFIG.PUBLISH_TEXT?CONFIG.PUBLISH_TEXT+"に公開予定です":"公開の時期が決まりしだいお知らせします"}。</p>
+    ${S.readonly?"":`<button class="btn btn-ghost" onclick="go('map')">章の一覧にもどる（回答を直す）</button>`}
+  </main>`;
+},
+
+};
+
+/* ============================================================
+   部品
+   ============================================================ */
+function opt(label,on,onclick,multi,sub,dim){
+  return `<button type="button" class="opt ${multi?"multi":""} ${on?"on":""} ${dim?"dim":""}" role="${multi?"checkbox":"radio"}" aria-checked="${on}" ${dim?'aria-disabled="true"':""} onclick="${onclick}">
+    <span class="mark" aria-hidden="true"></span><span>${esc(label)}${sub||""}</span></button>`;
+}
+let STATS=null, statsAt=0;
+function loadStats(){
+  if(TEST_MODE || Date.now()-statsAt<60000) return;
+  statsAt=Date.now();
+  api("stats",{}).then(r=>{ if(r&&r.ok){ STATS=r; document.querySelectorAll(".gauges").forEach(el=>{ el.outerHTML=gaugesInner(el.dataset.mine||null); }); } }).catch(()=>{});
+}
+function gauges(mine){ loadStats(); return gaugesInner(mine); }
+function gaugesInner(mine){
+  if(!STATS) return `<div class="gauges" data-mine="${esc(mine||"")}"><p class="muted" style="margin:0;font-size:13px">${TEST_MODE?"（テスト中は表示されません）":"集計を読み込んでいます…"}</p></div>`;
+  const by=STATS.byAffil||{};
+  const rows=WARDS.map(w=>{ const n=by[w+"PTA協議会"]||0, d=(SCHOOLS[w]||[]).length||1; return [w,n,Math.min(100,Math.round(n/d*100))]; });
+  const mk=by[MIKANYU]||0;
+  return `<div class="gauges" data-mine="${esc(mine||"")}">${rows.map(([k,n,v])=>
+    `<div class="g ${k===mine?"me":""}"><span>${k}</span><span class="track"><i style="width:${v}%"></i></span><span>${n}校</span></div>`).join("")}
+    <div class="g ${mine===null||mine===""?"me":""}"><span>未加入</span><span class="track"><i style="width:${Math.min(100,mk*10)}%"></i></span><span>${mk}校</span></div></div>
+    <p class="muted" style="margin:6px 0 0;font-size:12px">提出済みの学校数（${STATS.total||0}校）。バーは、その区にある学校数に対する割合の目安です。</p>`;
+}
+function badgeSvg(){
+  return `<svg class="badge-big" viewBox="0 0 200 200" role="img" aria-label="白書2026年度版 協力校バッジ">
+    <circle cx="100" cy="100" r="92" fill="#ffc845"/><circle cx="100" cy="100" r="78" fill="#fff"/>
+    <circle cx="100" cy="100" r="72" fill="none" stroke="#2b8a5e" stroke-width="3" stroke-dasharray="4 6"/>
+    <text x="100" y="78" text-anchor="middle" font-size="13" fill="#5d6b64" font-weight="700">川崎市PTA白書</text>
+    <text x="100" y="112" text-anchor="middle" font-size="34" fill="#2b8a5e" font-weight="800">2026<tspan font-size="15">年度版</tspan></text>
+    <text x="100" y="140" text-anchor="middle" font-size="16" fill="#23302a" font-weight="800">協力校</text></svg>`;
+}
+
+/* ============================================================
+   動き
+   ============================================================ */
+
+/* 設問一覧（Excel）：tools/make_questions_xlsx.py で作ったファイルを埋め込んでいる */
+const QXLSX_NAME="設問一覧_川崎市PTA白書2026年度版.xlsx";
+const QXLSX_B64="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";
+function dlQuestions(){
+  const bytes=Uint8Array.from(atob(QXLSX_B64),c=>c.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  const a=document.createElement("a"); a.href=url; a.download="kawasaki_pta_hakusho_2026_questions.xlsx"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function toast(m){ const t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+function pickLink(id,i){
+  const v=JSON.parse(JSON.stringify(A()[id]||{sel:[],url:{}}));
+  if(i<0){ v.none=!v.none; if(v.none){ v.sel=[]; v.url={}; } }
+  else { v.none=false; if(v.sel.includes(i)){ v.sel=v.sel.filter(x=>x!==i); delete v.url[i]; } else v.sel.push(i); }
+  setA(id,v); render();
+}
+function setLinkUrl(id,i,val){ const v=A()[id]; v.url[i]=val.trim(); save(); }
+function pickQuiz(ch,i){ S.quiz=S.quiz||{}; S.quiz[ch]=i; save(); render(); }
+function setA(k,v){ A()[k]=v; save(); }
+/* ============================================================
+   サーバー（Apps Script）とのやりとり
+   ============================================================ */
+async function api(action,payload,timeoutMs){
+  if(TEST_MODE) throw new Error("test");
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),timeoutMs||30000);
+  try{
+    const r=await fetch(CONFIG.API,{method:"POST",body:JSON.stringify(Object.assign({action},payload)),signal:ctl.signal,redirect:"follow"});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+const stateForServer=()=>({answers:S.answers,done:S.done,quiz:S.quiz||{}});
+function busy(on,msg){ S.busy=on; let el=document.getElementById("busy"); if(on){ if(!el){ el=document.createElement("div"); el.id="busy"; el.className="busy"; el.setAttribute("role","status"); document.body.appendChild(el);} el.textContent=msg||"送っています…"; } else if(el) el.remove(); }
+function syncText(){
+  if(TEST_MODE) return "テスト中：この端末にだけ保存しています";
+  if(S.syncState==="ng") return '<span style="color:var(--warn)">保存を送れませんでした。電波のよいところで開き直すと、もう一度送ります</span>';
+  if(S.syncState==="ok"&&S.syncAt) return `保存しました（${S.syncAt}）`;
+  return "";
+}
+function stamp(){ const d=new Date(); return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0"); }
+let syncing=null;
+function sync(){
+  if(TEST_MODE||!S.webCode||isClosed()||S.readonly) return Promise.resolve();
+  S.dirty=true; save();
+  if(syncing) return syncing;
+  syncing=api("save",{code:S.webCode,state:stateForServer()})
+    .then(r=>{ if(r&&r.ok){ S.dirty=false; S.syncState="ok"; S.syncAt=stamp(); } else S.syncState="ng"; })
+    .catch(()=>{ S.syncState="ng"; })
+    .finally(()=>{ syncing=null; save(); const m=document.getElementById("syncmsg"); if(m) m.innerHTML=syncText(); });
+  return syncing;
+}
+function mailLine(a){
+  if(TEST_MODE) return `<b>テスト中のため、メールは送っていません</b>`;
+  return S.mailOk===false
+    ? `<b style="color:var(--warn)">メールを送れませんでした。下のパスコードを必ず控えてください</b><br><span class="muted">メールアドレスが正しいか、確かめてください。</span>`
+    : `<b>${esc(a.q0_mail||"")} に、再開用のURLとパスコードを送りました</b>`;
+}
+function applyLoaded(r){
+  const st=r.state||{};
+  S.answers=st.answers||{}; S.done=st.done||{}; S.quiz=st.quiz||{};
+  if(S.answers.q0_mail) S.answers.q0_mail2=S.answers.q0_mail;
+  S.webCode=r.code; S.submitted=r.status==="提出済"; S.mailOk=true; S.syncState="ok"; S.syncAt=stamp();
+  S.readonly=!!r.closed;
+}
+async function resumeCode(code,msgEl){
+  if(TEST_MODE){ if(S.webCode && code===S.webCode){ go("map"); } else if(msgEl) msgEl.innerHTML='<span style="color:var(--warn)">テスト中は、この端末で表示されたパスコードだけが使えます。</span>'; return; }
+  busy(true,"回答を読み込んでいます…");
+  try{
+    const r=await api("load",{code});
+    busy(false);
+    if(r&&r.ok){ applyLoaded(r); save(); go(S.readonly?"complete":"map"); history.replaceState(null,"",location.pathname+location.search); return; }
+    if(msgEl) msgEl.innerHTML='<span style="color:var(--warn)">パスコードが見つかりません。</span>メールに書かれたパスコード（例：7K3Q-M2PA）をご確認ください。';
+    else toast("再開用のURLが正しくないようです。パスコードを入れてください");
+  }catch(e){ busy(false); const m='<span style="color:var(--warn)">つながりませんでした。</span>電波のよいところで、もう一度お試しください。'; if(msgEl) msgEl.innerHTML=m; else toast("つながりませんでした。もう一度お試しください"); }
+}
+function resume(){
+  const v=document.getElementById("code").value.trim().toUpperCase().replace(/[^0-9A-Z]/g,"");
+  const code=v.length===8?v.slice(0,4)+"-"+v.slice(4):v;
+  resumeCode(code,document.getElementById("codeMsg"));
+}
+async function submitAll(){
+  if(isClosed()){ toast("受付は終了しました"); return; }
+  if(TEST_MODE){ S.submitted=true; go("complete"); return; }
+  busy(true,"回答を送っています…");
+  try{
+    const r=await api("submit",{code:S.webCode,state:stateForServer(),flat:flatRow()},60000);
+    busy(false);
+    if(r&&r.ok){ S.submitted=true; S.rank={affil:r.rankAffil,all:r.rankAll}; S.dirty=false; S.syncState="ok"; S.syncAt=stamp(); statsAt=0; go("complete"); return; }
+    if(r&&r.err==="closed"){ toast("受付は終了しました"); return; }
+    toast("送れませんでした。少し待って、もう一度お試しください");
+  }catch(e){ busy(false); toast("つながりませんでした。電波のよいところで、もう一度「回答を送る」を押してください"); }
+}
+/* 集計用の1行（選択肢ごとの列）。お名前・メールは入れない */
+function flatRow(){
+  const a=A(), f={};
+  const lab=(q,i)=>q.options?optL(q.options[i]):"";
+  f["q0_1 所在区"]=a.q0_1||""; f["q0_3 学校名"]=a.q0_3||""; f["q0_2 種別"]=a.q0_2||""; f["q0_1b 所属区PTA協議会"]=a.q0_1b||"";
+  f["q0_4 児童・生徒数"]=a.q0_4??""; f["q0_5 組織の形"]=typeof a.q0_5==="number"?Q05[a.q0_5]:""; f["q0_5 その他"]=a.q0_5_other||"";
+  f["q0_org 組織の名称"]=a.q0_org||""; f["q0_role 役職"]=a.q0_role||""; f["q0_rolename 役職の名称"]=a.q0_rolename||"";
+  CHAPTERS.slice(1).forEach(c=>c.questions.forEach(q=>{
+    const v=a[q.id], k=q.no, NA=v==="NA";
+    if(q.type==="contact") return;
+    if(q.type==="single"){ f[k]=NA?"NA":typeof v==="number"?lab(q,v):""; }
+    else if(q.type==="multi"){ q.options.forEach((o,i)=>{ f[`${k}__${optL(o)}`]=NA?"NA":Array.isArray(v)?(v.includes(i)?1:0):""; }); }
+    else if(q.type==="grid_single"){ q.rows.forEach((r,ri)=>{ f[`${k}__${r}`]=NA?"NA":v&&typeof v[ri]==="number"?lab(q,v[ri]):""; }); }
+    else if(q.type==="grid_multi"){ q.rows.forEach((r,ri)=>q.options.forEach((o,i)=>{ f[`${k}__${r}__${optL(o)}`]=NA?"NA":v&&Array.isArray(v[ri])?(v[ri].includes(i)?1:0):""; })); }
+    else if(q.type==="links"){ q.items.forEach(([lb],i)=>{ const on=v&&v.sel&&v.sel.includes(i); f[`${k}__${lb}`]=NA?"NA":v?(on?1:0):""; f[`${k}__${lb}__URL`]=on?(v.url[i]||""):""; }); f[`${k}__${q.none}`]=NA?"NA":v?(v.none?1:0):""; }
+    else if(q.type==="fee"){ f[`${k}__年額（円）`]=NA?"NA":v&&!v.none?(v.yen??""):""; f[`${k}__${q.none}`]=NA?"NA":v?(v.none?1:0):""; }
+    else { f[k]=NA?"NA":(v??""); }
+    if(a[q.id+"_other"]) f[`${k}__その他の記入`]=a[q.id+"_other"];
+  }));
+  Object.keys(S.quiz||{}).forEach(ch=>{ const qz=QUIZ[ch]; if(qz) f[`予想クイズ${ch}`]=qz.o[S.quiz[ch]]; });
+  return f;
+}
+function saveBadge(){
+  const svg=document.querySelector(".badge-big"); if(!svg) return;
+  const img=new Image(); const cv=document.createElement("canvas"); cv.width=cv.height=800;
+  img.onload=()=>{ const g=cv.getContext("2d"); g.drawImage(img,0,0,800,800); cv.toBlob(b=>{ const u=URL.createObjectURL(b); const l=document.createElement("a"); l.href=u; l.download="白書2026年度版_協力校バッジ.png"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); }); };
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+}
+// 学校名だけで探す（住所は対象外）。「小・中学校」は「◯◯小学校」「◯◯中学校」でも見つかるようにする
+function nameHit(n,q){ if(n.includes(q)) return true; if(n.endsWith("小・中学校")){ const b=n.replace("小・中学校",""); return (b+"小学校").includes(q)||(b+"中学校").includes(q); } return false; }
+function searchAll(q){
+  q=q.trim(); const box=document.getElementById("glist");
+  if(!q){ box.innerHTML=""; return; }
+  const hits=SCHOOL_DATA.filter(([w,k,n])=>nameHit(n,q));
+  box.innerHTML = hits.length
+    ? hits.slice(0,30).map(([w,k,n,ad])=>opt(n,false,`pickFromSearch('${n}')`,false,`<small>${esc(w)}・${esc(ad.replace(w,""))}</small>`)).join("") + (hits.length>30?`<p class="muted">ほか${hits.length-30}校。もう少し詳しく入れてください</p>`:"")
+    : `<p class="muted">見つかりません。区から選ぶか、区を選んだあとの「学校名を入力する」をお使いください</p>`;
+}
+function pickFromSearch(n){
+  const a=A(), w=WARD_OF[n], old=a.q0_1;
+  if(old!==w && a.q0_1b===old+"PTA協議会") delete a.q0_1b;
+  setA("q0_1",w); S.qi=1; pickSchool(n);
+}
+function pickSchool(n){
+  const a0=A(); if(a0.q0_3!==n && a0.q0_org===(a0.q0_3||"")+"PTA") delete a0.q0_org;
+  if(!TEST_MODE && S.forced!==n && !(S.webCode && a0.q0_3===n)){
+    busy(true,"確認しています…");
+    api("check",{school:n},15000).then(r=>{ busy(false);
+      if(r&&r.ok&&r.started){ S.dupe=n; S.dupeSubmitted=!!r.submitted; save(); render(); return; }
+      S.dupe=null; setA("q0_3",n); setA("q0_2",KIND[n]||"その他"); next0();
+    }).catch(()=>{ busy(false); S.dupe=null; setA("q0_3",n); setA("q0_2",KIND[n]||"その他"); next0(); });
+    return;
+  }
+  S.dupe=null; setA("q0_3",n); setA("q0_2",KIND[n]||"その他"); next0();
+}
+function forceSchool(){ const n=S.dupe; const a0=A(); if(a0.q0_3!==n && a0.q0_org===(a0.q0_3||"")+"PTA") delete a0.q0_org; S.forced=n; S.dupe=null; setA("q0_3",n); setA("q0_2",KIND[n]||"その他"); next0(); }
+function pickWard(w){
+  const a=A(); const old=a.q0_1;
+  if(old!==w){ if(a.q0_3&&!SCHOOLS[w].includes(a.q0_3)) delete a.q0_3; if(a.q0_1b===old+"PTA協議会") delete a.q0_1b; }
+  setA("q0_1",w); next0();
+}
+const ROLES=["会長・代表","副会長・副代表","書記","会計","その他の役員","役員以外"];
+const MAILRE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function ok3(){ const a=A(); return !!(a.q0_org && a.q0_name && a.q0_role && MAILRE.test(a.q0_mail||"") && a.q0_mail===a.q0_mail2); }
+function chk3(){ const b=document.getElementById("next0btn"); if(b) b.disabled=!ok3();
+  const m=document.getElementById("mlmsg"), a=A(), v=a.q0_mail||"", v2=a.q0_mail2||"";
+  if(m) m.innerHTML = v && !MAILRE.test(v) ? '<span style="color:var(--warn)">メールアドレスの形をご確認ください</span>'
+    : v2 && v!==v2 ? '<span style="color:var(--warn)">2つのメールアドレスが一致しません</span>'
+    : v && v===v2 ? '<span style="color:var(--green-d)">✓ 一致しました</span>' : ""; }
+const orgName = a => a.q0_org || (a.q0_3||"")+"PTA";
+const q04ok=v=>Number.isInteger(Number(v))&&Number(v)>=1&&Number(v)<=2000&&v!=="";
+function chk04(){ const v=A().q0_4, ok=q04ok(v); document.getElementById('next0btn').disabled=!ok;
+  document.getElementById('q04msg').innerHTML = ok||v===""?"":'<span style="color:var(--warn)">数字をご確認ください（1〜2,000人）</span>'; }
+const Q05=["PTA（保護者と教職員の会）","保護者だけの会（保護者会など）","地域も入れた会（PTCAなど）","ボランティアの集まりに移行した","休会中","その他"];
+function next0(){ if(S.qi<4){S.qi++;save();render();window.scrollTo(0,0);} }
+async function finish0(){
+  if(TEST_MODE){
+    if(!S.webCode){ const al="23467ACDEFGHJKMNPQRTUVWXYZ"; const r=()=>al[Math.floor(Math.random()*al.length)]; S.webCode=[r(),r(),r(),r()].join("")+"-"+[r(),r(),r(),r()].join(""); }
+    S.done.c0=true; go("chend",{ch:0}); return;
+  }
+  if(isClosed()){ toast("受付は終了しました"); return; }
+  busy(true,"登録しています…");
+  try{
+    S.done.c0=true;
+    const r=await api("register",{code:S.webCode||"",state:stateForServer()},45000);
+    busy(false);
+    if(r&&r.ok){ S.webCode=r.code; S.mailOk=r.mailOk!==false; S.syncState="ok"; S.syncAt=stamp(); go("chend",{ch:0}); return; }
+    S.done.c0=false; save();
+    toast(r&&r.err==="closed"?"受付は終了しました":"登録できませんでした。入力内容をご確認のうえ、もう一度お試しください");
+  }catch(e){ busy(false); S.done.c0=false; save(); toast("つながりませんでした。電波のよいところで、もう一度「登録して次へ進む」を押してください"); }
+}
+function filterSchools(q){
+  document.querySelectorAll("#slist .opt").forEach(b=>{ const nm=b.querySelector(".mark").nextElementSibling.firstChild.textContent; b.style.display=nameHit(nm,q)?"":"none"; });
+  document.querySelectorAll("#slist .kindhd").forEach(h=>{ let e=h.nextElementSibling, any=false; while(e&&!e.classList.contains("kindhd")){ if(e.style.display!=="none") any=true; e=e.nextElementSibling; } h.style.display=any?"":"none"; });
+}
+function otherSchool(){
+  const n=document.getElementById("othIn").value.trim(); if(n){ setA("q0_3",n); setA("q0_2","その他"); next0(); }
+}
+function openCh(i){
+  if(i===0){ go("q0",{qi:0}); return; }
+  if(!S.done.c0){ toast("先に「基本情報」を答えてください"); return; }
+  go("door",{ch:i});
+}
+function firstQ(ch,from){ const c=CHAPTERS[ch]; for(let i=from;i<c.questions.length;i++){ const q=c.questions[i]; if(!q.showIf||q.showIf(A())) return i; } return -1; }
+function nextQ(){
+  const n=firstQ(S.ch,S.qi+1);
+  if(n<0) endCh(); else go("q",{qi:n});
+}
+function prevQ(){
+  const c=CHAPTERS[S.ch];
+  for(let i=S.qi-1;i>=0;i--){ const q=c.questions[i]; if(!q.showIf||q.showIf(A())){ go("q",{qi:i}); return; } }
+  go("door");
+}
+function endCh(){
+  const c=CHAPTERS[S.ch];
+  // 出し分けで出なかった設問は「対象外」として記録
+  c.questions.forEach(q=>{ if(q.showIf&&!q.showIf(A())) A()[q.id]="NA"; });
+  S.done[c.id]=true; go("chend"); sync();
+}
+function nextCh(){ const n=CHAPTERS.findIndex(c=>!S.done[c.id]); if(n<0) submitAll(); else go("door",{ch:n}); }
+function answered(q,v){
+  if(v===undefined||v===null||v==="NA") return false;
+  if(Array.isArray(v)) return v.length>0;
+  if(q.type==="links") return v.sel.length>0||!!v.none;
+  if(q.type==="fee") return !!v.none||(v.yen!==undefined&&v.yen!=="");
+  if(q.type==="text") return v.trim()!=="";
+  if(q.type==="contact") return !!(v.name||v.mail);
+  if(q.type==="number") return v!=="";
+  if(q.type.startsWith("grid")) return Object.keys(v).length>0;
+  return true;
+}
+function updNext(){ const b=document.getElementById("nextqbtn"); if(!b) return; const q=CHAPTERS[S.ch].questions[S.qi]; b.textContent=answered(q,A()[q.id])?"次へ":"とばして次へ"; }
+function otherBox(id){ const k=id+"_other"; return `<input type="text" class="other-input" style="font-size:16px;padding:10px;margin-top:-4px" placeholder="「その他」の内容（任意）" aria-label="その他の内容" value="${esc(A()[k]||"")}" oninput="setA('${k}',this.value.trim())">`; }
+function setNum(id,val){ setA(id,val===""?"":Number(val)); updNext(); }
+function feeMsg(y){ return y===""||y===undefined?"":(y>50000||y<0)?'<span style="color:var(--warn)">金額をご確認ください（1年分・子ども1人の金額です）。このままでも進めます</span>':(y===0?'<span class="muted">0円の場合は、下の「会費はない」を選んでください</span>':""); }
+function setFee(id,val){ const v=Object.assign({},A()[id]||{}); v.yen=val===""?"":Number(val); v.none=false; setA(id,v); const m=document.getElementById("feemsg"); if(m) m.innerHTML=feeMsg(v.yen); updNext(); }
+function toggleFeeNone(id){ const v=Object.assign({},A()[id]||{}); v.none=!v.none; if(v.none) v.yen=""; setA(id,v); render(); }
+function pickSingle(id,i){
+  const q0=CHAPTERS[S.ch].questions.find(x=>x.id===id);
+  setA(id,i); render();
+  // 選んでも自動では進まない。選んだ選択肢が色付きで残り、「次へ」で進む（選び直しもできる）
+  if(q0&&isOther(q0.options[i])){ const el=document.querySelector(".other-input"); if(el) el.focus(); }
+}
+function pickMulti(id,i){
+  const q=CHAPTERS[S.ch].questions.find(x=>x.id===id);
+  let sel=(A()[id]||[]).slice();
+  if(sel.includes(i)) sel=sel.filter(x=>x!==i);
+  else{
+    if(optEx(q.options[i])) sel=[i];                                   // 「わからない」等はほかと同時に選べない
+    else{
+      sel=sel.filter(x=>!optEx(q.options[x]));
+      if(q.max&&sel.length>=q.max){ const m=document.getElementById("maxmsg"); if(m){m.innerHTML='<b style="color:var(--warn)">選べるのは'+q.max+'つまでです</b>（どれかを外してください）';} return; }
+      sel.push(i);
+    }
+  }
+  setA(id,sel); render();
+}
+function pickGrid(id,ri,i,multi){
+  const q=CHAPTERS[S.ch].questions.find(x=>x.id===id);
+  const g=Object.assign({},A()[id]||{});
+  if(multi){
+    let sel=(g[ri]||[]).slice();
+    if(sel.includes(i)) sel=sel.filter(x=>x!==i);
+    else if(optEx(q.options[i])) sel=[i];
+    else { sel=sel.filter(x=>!optEx(q.options[x])); sel.push(i); }
+    g[ri]=sel;
+  } else g[ri]=i;
+  setA(id,g); render();
+}
+
+/* 起動：テスト中の表示、未送信の保存の再送、再開用URL（#r=パスコード）の読み込み */
+if(TEST_MODE) document.getElementById("testbar").hidden=false;
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden" && S.dirty) sync(); });
+window.addEventListener("online",()=>{ if(S.dirty) sync(); });
+render();
+if(S.dirty) sync();
+(function(){ const m=location.hash.match(/r=([0-9A-Za-z-]{8,9})/); if(m){ const v=m[1].toUpperCase().replace(/-/g,""); resumeCode(v.slice(0,4)+"-"+v.slice(4)); } })();
+</script>
+</body>
+</html>
