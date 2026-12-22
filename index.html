@@ -152,7 +152,7 @@
 </style>
 </head>
 <body>
-<div class="proto-bar" id="testbar" hidden>テスト中の画面です — 回答はまだ保存・送信されません<button type="button" onclick="resetAll()">最初から</button></div>
+<div class="proto-bar" id="testbar" hidden>テスト中の画面です — 回答はまだ保存・送信されません<button type="button" onclick="resetAll()">この端末から回答を消す</button></div>
 <div class="app" id="app" aria-live="polite"></div>
 
 <script>
@@ -581,7 +581,7 @@ top(){
     <p class="muted" style="max-width:15em">各校のPTAの今を持ち寄って、市全体の地図をつくります。</p>${heroArt}</div>
   <div class="points"><div><b>約15分</b>所要時間<br>（章ごとに区切れます）</div><div><b>途中保存</b>続きから</div><div><b>匿名</b>学校名は<br>公表しません</div></div>
   <div class="card"><b>参加すると、他校のやり方が持ち帰れます</b>
-    <p class="muted" style="margin:6px 0 0;font-size:14px">役員のなり手の決め方、連絡手段の工夫、会議の減らし方など、他校の事例を白書で紹介します。比べるためではなく、自校のヒントにするための調査です。結果速報は締切後にメールでお届けします。</p><p class="muted" style="margin:6px 0 0;font-size:12px">お名前・メールアドレスは、再開用のご案内と結果速報などこの調査の連絡にだけ使い、白書には載せず、公開後に削除します（管理：川崎市PTA連絡協議会 ICT・研修グループ）。共用パソコンで参加した場合は、終わったらブラウザを閉じてください。</p></div>
+    <p class="muted" style="margin:6px 0 0;font-size:14px">役員のなり手の決め方、連絡手段の工夫、会議の減らし方など、他校の事例を白書で紹介します。比べるためではなく、自校のヒントにするための調査です。結果速報は締切後にメールでお届けします。</p><p class="muted" style="margin:6px 0 0;font-size:12px">お名前・メールアドレスは、再開用のご案内と結果速報などこの調査の連絡にだけ使い、白書には載せず、公開後に削除します（管理：川崎市PTA連絡協議会 ICT・研修グループ）。共用パソコンで参加した場合は、終わったら下の「この端末から回答を消す」を押してください。</p></div>
   <div class="card" style="border:2px dashed var(--green);background:#fff">
     <b>📋 先に設問を見て、準備してから答えられます</b>
     <p class="muted" style="margin:4px 0 10px;font-size:14px">全部の設問をスプレッドシートにまとめました。役員会で相談したり、数字（会員数・会費など）を調べておいたりしてから入力すると、スムーズです。</p>
@@ -591,7 +591,7 @@ top(){
     ${isClosed()?"":`<p class="muted" style="margin:8px 0 0;font-size:12px">※ 回答するときは、下の「学校を選んではじめる」から入力画面にすすんでください。</p>`}
   </div>
   ${S.done&&S.done.c0?`<div class="card" style="background:var(--sun-l);border:2px solid var(--sun)"><b>この端末に、途中まで答えた回答が保存されています</b><br><span class="muted">${esc(orgName(A()))}・スタンプ ${doneCount()} / ${CHAPTERS.length}</span>
-    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-main" style="font-size:15px;padding:12px" onclick="go('map')">保存した続きから回答を続ける</button><button class="btn btn-sub" style="font-size:15px;padding:12px;flex:0 0 38%" onclick="resetAll()">最初から</button></div></div>`:""}
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-main" style="font-size:15px;padding:12px" onclick="go('map')">保存した続きから回答を続ける</button><button class="btn btn-sub" style="font-size:15px;padding:12px;flex:0 0 38%" onclick="resetAll()">この端末から回答を消す</button></div></div>`:""}
   ${isClosed()?`<div class="card" style="border:2px solid var(--warn)"><b>回答の受付は終了しました</b><br><span class="muted">たくさんのご回答、ありがとうございました。回答した内容は、下の「保存した続きから回答を続ける」から見られます（直すことはできません）。</span></div>`:`
   <button class="btn btn-main" style="font-size:19px;padding:18px" onclick="${S.done&&S.done.c0?"resetAll();go('q0',{qi:0})":"go('q0',{qi:0})"}">学校を選んではじめる</button>
   <p class="muted" style="text-align:center;margin:8px 0 4px">区PTA協議会に未加入のPTAも、ここから答えられます</p>
@@ -846,6 +846,7 @@ complete(){
     <div class="fact" style="border-color:var(--green)"><div class="lbl">区対抗！ 回答率レース（提出済みの学校）</div>${gauges(mik?null:myAff)}</div>
     <p class="muted">締切（${CONFIG.DEADLINE_TEXT}）までは、メールのURLから回答を直せます。白書は${CONFIG.PUBLISH_TEXT?CONFIG.PUBLISH_TEXT+"に公開予定です":"公開の時期が決まりしだいお知らせします"}。</p>
     ${S.readonly?"":`<button class="btn btn-ghost" onclick="go('map')">章の一覧にもどる（回答を直す）</button>`}
+    <button class="btn btn-ghost" onclick="resetAll()">この端末から回答を消す（共用パソコンの場合は必ず押してください）</button>
   </main>`;
 },
 
